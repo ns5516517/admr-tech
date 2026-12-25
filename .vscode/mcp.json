@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "hairline-ui": {
+      "type": "http",
+      "url": "https://hairlineui.com/api/mcp"
+    },
+    "shadcn": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}
