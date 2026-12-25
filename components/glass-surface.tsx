@@ -367,7 +367,7 @@ interface Sheet {
 }
 const MAX_PIECES = 16;
 const MAX_PIXELS = 3.2e6;
-const MOBILE_MAX_PIXELS = 4.5e5;
+const MOBILE_MAX_PIXELS = 7e5;
 const isMobileGlass = () =>
   typeof window !== 'undefined' && (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
 const getMaxPixels = () => (isMobileGlass() ? MOBILE_MAX_PIXELS : MAX_PIXELS);
@@ -3537,14 +3537,8 @@ const fadePlate = (sheet: Sheet, stage: Stage, list: Item[]) => {
 const blurPlate = ({ plate, haze, bodies }: Sheet, stage: Stage) => {
   const misty = plate.misty || bodies.some(({ tint }) => tint.a > 0);
   if (plate.frost === haze && plate.misty === misty) return false;
-  if (haze > 0 && plate.frost !== haze && (!isMobileGlass() || haze * plate.scale >= 0.75)) {
-    stage.soften(plate, haze * plate.scale);
-  }
-  const shouldRefreshWide =
-    !isMobileGlass() || !plate.wide || !plate.live || engine.turn % 6 === 0;
-  if (misty && !plate.misty && shouldRefreshWide) {
-    stage.soften(plate, 80 * plate.scale, true);
-  }
+  if (haze > 0 && plate.frost !== haze) stage.soften(plate, haze * plate.scale);
+  if (misty && !plate.misty) stage.soften(plate, 80 * plate.scale, true);
   Object.assign(plate, { frost: haze, misty });
   return true;
 };
@@ -3630,13 +3624,8 @@ const refreshPlate = (sheet: Sheet, stage: Stage) => {
     return { x, y, w: Math.ceil(wider.x + wider.w - x), h: Math.ceil(wider.y + wider.h - y) };
   };
   const moved = plate.area && !holds(plate.area, wanted);
-  const roomy = areaAround(isMobileGlass() && plate.live ? 16 : 120);
-  const area =
-    plate.live && isMobileGlass()
-      ? areaAround(16)
-      : moved && plate.churn < 12 && !itemsIn(roomy).some(item => item.sealed)
-        ? roomy
-        : areaAround(8);
+  const roomy = areaAround(120);
+  const area = moved && plate.churn < 12 && !itemsIn(roomy).some(item => item.sealed) ? roomy : areaAround(8);
   const list = itemsIn(area);
   const scale = Math.min(engine.dpr * zoom * detail, Math.sqrt(getMaxPixels() / (area.w * area.h)));
   const began = performance.now();
@@ -3817,7 +3806,7 @@ const update = (stage: Stage, now: number) => {
   if (engine.steady) tunePace(now, now - engine.time);
   engine.time = now;
   engine.detail = now - engine.moved > 160 ? 1 : PACES[engine.pace.level].detail;
-  engine.dpr = Math.min(window.devicePixelRatio || 1, isMobileGlass() ? 1 : 2);
+  engine.dpr = Math.min(window.devicePixelRatio || 1, isMobileGlass() ? 1.25 : 2);
   engine.turns.clear();
   engine.resting = performance.now() < engine.due;
   engine.spent = 0;
@@ -3831,9 +3820,7 @@ const update = (stage: Stage, now: number) => {
     for (const sheet of page.order) busy = drawSheet(sheet, stage, now) || busy;
   }
   stage.flush();
-  if (engine.spent > (isMobileGlass() ? 24 : 12)) {
-    engine.due = performance.now() + Math.min(isMobileGlass() ? 60 : 250, (engine.spent - 12) * 2);
-  }
+  if (engine.spent > 12) engine.due = performance.now() + Math.min(250, (engine.spent - 12) * 2);
   engine.steady = busy || engine.detail < 1 || performance.now() < engine.awake;
   if (engine.steady && !engine.frame) engine.frame = requestAnimationFrame(tick);
 };
