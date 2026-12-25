@@ -70,7 +70,7 @@ type Phase = "closed" | "opening" | "open" | "closing";
 const EASE = "cubic-bezier(0.16,1,0.3,1)";
 const DURATION = 420;
 const MAX_LIST = 280;
-const PILL_SIZE = { sm: "h-7 px-2.5 text-[12px]", md: "h-9 pl-4 pr-3.5 text-[13.5px]" };
+const PILL_SIZE = { sm: "h-7 px-2.5 text-[12px]", md: "h-9 pl-4 pr-3.5 text-[16px] sm:text-[13.5px]" };
 // The theme travels with the list, so it matches the pill wherever the pill's colours were set.
 const TOKENS = ["--background", "--foreground", "--popover", "--popover-foreground", "--border", "--accent", "--accent-foreground", "--primary", "--primary-foreground", "--muted", "--muted-foreground", "--ring"];
 const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40";
@@ -319,7 +319,7 @@ export function PillSelect({
   const listId = `${id}-list`;
   const pillText = renderValue ? null : (
     <>
-      <span className={`min-w-0 flex-1 truncate text-left ${mono ? "font-mono text-[11.5px]" : ""} ${muted || !selected ? "text-muted-foreground" : "text-foreground"}`}>
+      <span className={`min-w-0 flex-1 truncate text-left ${mono ? "font-mono text-[11.5px]" : ""} ${muted || !selected ? "text-muted-foreground/70" : "text-foreground"}`}>
         {block ? text : <TextMorph>{text}</TextMorph>}
       </span>
       <Chevron up={expanded} reduced={reduced} />
@@ -361,7 +361,7 @@ export function PillSelect({
           }
         }}
         onPointerDown={() => setQuiet(true)}
-        className={`inline-flex ${borderless ? "h-6 px-0 text-[13px]" : PILL_SIZE[size]} min-w-0 cursor-pointer items-center gap-1.5 rounded-full font-medium whitespace-nowrap ${borderless ? "bg-transparent shadow-none hover:bg-transparent" : "shadow-[inset_0_0_0_1px_var(--border)] hover:bg-accent"} transition-colors duration-150 disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent ${block ? "w-full" : ""} ${quiet ? "outline-none" : FOCUS}`}
+        className={`inline-flex ${borderless ? "h-6 px-0 text-[13px] font-medium" : `${PILL_SIZE[size]} font-normal`} min-w-0 cursor-pointer items-center gap-1.5 rounded-full whitespace-nowrap ${borderless ? "bg-transparent shadow-none hover:bg-transparent" : "bg-background text-foreground shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--border)_60%,transparent)] hover:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--foreground)_14%,color-mix(in_oklab,var(--border)_70%,transparent))]"} transition-[box-shadow,background-color,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent ${block ? "w-full" : ""} ${quiet ? "outline-none" : FOCUS}`}
       >
         {renderValue ? renderValue(selected, expanded) : pillText}
       </button>
@@ -395,7 +395,7 @@ export function PillSelect({
             height: h,
             borderRadius: expanded ? 16 : pill.height / 2,
             // The pill's own hairline, the whole way: it is the same surface.
-            boxShadow: "inset 0 0 0 1px var(--border)",
+            boxShadow: "inset 0 0 0 1px color-mix(in oklab, var(--border) 60%, transparent)",
             transition: reduced ? "none" : `width ${DURATION}ms ${EASE}, height ${DURATION}ms ${EASE}, left ${DURATION}ms ${EASE}, right ${DURATION}ms ${EASE}, border-radius ${DURATION}ms ${EASE}`,
           }}
         >

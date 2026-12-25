@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ContactBanner } from "@/components/contact/contact-banner";
+import { ContactFormSection } from "@/components/contact/contact-form-section";
+import { ContactInfoStrip } from "@/components/contact/contact-info-strip";
 
 export const metadata: Metadata = {
   title: "Contact Us — ADMR Technologies",
@@ -8,5 +10,11 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <ContactBanner />;
+  return (
+    <>
+      <ContactBanner />
+      <ContactFormSection />
+      <ContactInfoStrip />
+    </>
+  );
 }
