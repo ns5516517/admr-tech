@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { motion } from "motion/react";
 import { useLenis } from "lenis/react";
@@ -8,6 +8,7 @@ import { Button } from "@/components/button";
 import GlassSurface from "@/components/glass-surface";
 import { Sheet } from "@/components/sheet";
 import { SiteLogo } from "@/components/site-logo";
+import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { num: "01", label: "About", href: "#who-we-are" },
@@ -22,6 +23,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [glassInk, setGlassInk] = useState<"light" | "dark">("light");
+  const glassRef = useRef<HTMLDivElement>(null);
   const lenis = useLenis(({ scroll }) => {
     setScrolled(scroll > 40);
   });
@@ -32,6 +35,22 @@ export function SiteHeader() {
       setScrolled(window.scrollY > 40);
     });
     return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  // Keep the detached mobile trigger button synced with GlassSurface's adaptive data-ink attribute
+  useEffect(() => {
+    const el = glassRef.current;
+    if (!el) return;
+    const syncInk = () => {
+      const next = el.getAttribute("data-ink");
+      if (next === "dark" || next === "light") {
+        setGlassInk(next);
+      }
+    };
+    syncInk();
+    const observer = new MutationObserver(syncInk);
+    observer.observe(el, { attributes: true, attributeFilter: ["data-ink"] });
+    return () => observer.disconnect();
   }, []);
 
   // Pause Lenis smooth scrolling while the mobile sheet is open
@@ -62,15 +81,15 @@ export function SiteHeader() {
     });
   };
 
-  const navInner = (adaptive: boolean) => (
-    <div className="flex w-full items-center justify-between">
+  const navInner = (
+    <div className="flex w-full items-center justify-between gap-4">
       <a
         href="#hero"
         onClick={(e) => {
           e.preventDefault();
           handleScrollTo("#hero");
         }}
-        className="inline-flex items-center focus-visible:outline-none"
+        className="inline-flex shrink-0 items-center text-current focus-visible:outline-none"
         aria-label="ADMR Technologies Home"
       >
         <SiteLogo />
@@ -88,16 +107,14 @@ export function SiteHeader() {
               e.preventDefault();
               handleScrollTo(link.href);
             }}
-            className={`text-[13px] font-medium transition-opacity hover:opacity-100 ${
-              adaptive ? "text-current opacity-85" : "text-foreground/85 hover:text-foreground"
-            }`}
+            className="text-[13px] font-medium whitespace-nowrap text-current opacity-85 transition-opacity duration-200 hover:opacity-100"
           >
             {link.label}
           </a>
         ))}
       </nav>
 
-      <div className="hidden md:flex">
+      <div className="hidden shrink-0 md:flex">
         <Button
           variant="primary"
           size="md"
@@ -109,80 +126,114 @@ export function SiteHeader() {
         </Button>
       </div>
 
-      {/* Single morphing open/close button sitting at header z-50, strictly above the z-40 left Sheet */}
-      <button
-        type="button"
-        onClick={() => setMobileOpen((prev) => !prev)}
-        aria-expanded={mobileOpen}
-        aria-haspopup="dialog"
-        aria-label={mobileOpen ? "Close menu" : "Open menu"}
-        className={`relative z-50 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border transition-colors md:hidden ${
-          adaptive
-            ? "border-current/25 text-current hover:border-primary"
-            : "border-input bg-background/50 text-foreground backdrop-blur-sm hover:border-primary hover:bg-foreground/10"
-        }`}
-      >
-        <span className="relative block h-3.5 w-4" aria-hidden="true">
-          <motion.span
-            initial={false}
-            animate={mobileOpen ? { y: 0, rotate: 45 } : { y: -3.5, rotate: 0 }}
-            transition={{ duration: 0.28, ease: EASE }}
-            className="absolute top-1/2 left-0 block h-[1.7px] w-4 -translate-y-1/2 rounded-full bg-current"
-          />
-          <motion.span
-            initial={false}
-            animate={mobileOpen ? { y: 0, rotate: -45 } : { y: 3.5, rotate: 0 }}
-            transition={{ duration: 0.28, ease: EASE }}
-            className="absolute top-1/2 left-0 block h-[1.7px] w-4 -translate-y-1/2 rounded-full bg-current"
-          />
-        </span>
-      </button>
+      {/* Invisible spacer matching the detached z-50 mobile open/close button */}
+      <span className="size-10 shrink-0 md:hidden" aria-hidden="true" />
     </div>
   );
+
+  const buttonTone =
+    !mobileOpen && scrolled && glassInk === "dark"
+      ? "border-[#14232A]/25 text-[#14232A]"
+      : mobileOpen
+        ? "border-white/25 bg-[#0E1A1F]/40 text-white backdrop-blur-sm"
+        : "border-white/25 text-white";
 
   return (
     <>
       <header
-        className={`pointer-events-none fixed top-0 right-0 left-0 z-50 w-full transition-[padding] duration-300 ease-out ${
+        className={cn(
+          "pointer-events-none fixed top-0 right-0 left-0 z-30 w-full transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           scrolled ? "px-2.5 pt-3 sm:pt-3.5" : "px-0 pt-0"
-        }`}
-      >
-        {scrolled ? (
-          <div className="pointer-events-auto mx-auto w-full max-w-4xl">
-            <GlassSurface
-              width="100%"
-              height={56}
-              borderRadius={28}
-              tint="auto"
-              tintOpacity={0.08}
-              frost={2}
-              refraction={1}
-              depth={16}
-              zoom={1}
-              dispersion={0.22}
-              shine={1.2}
-              lightAngle={315}
-              shadow={0.35}
-              saturation={1.15}
-              brightness={1.02}
-              elasticity={0.3}
-              interactive={false}
-              followPointer
-              adaptive
-              intro={false}
-              className="px-4 sm:px-5"
-            >
-              {navInner(true)}
-            </GlassSurface>
-          </div>
-        ) : (
-          <div className="dark pointer-events-auto container mx-auto flex h-16 items-center px-2.5 text-foreground sm:h-18">
-            {navInner(false)}
-          </div>
         )}
+      >
+        {/* Outer wrapper keeps text-white so GlassSurface's isDarkSite() uses optimal dark/light threshold (0.41) and never flashes dark ink on the hero */}
+        <div
+          className={cn(
+            "pointer-events-auto mx-auto w-full text-white transition-[max-width,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            scrolled ? "max-w-4xl px-0" : "container px-0"
+          )}
+        >
+          <GlassSurface
+            ref={glassRef}
+            width="100%"
+            height={scrolled ? 56 : 72}
+            borderRadius={28}
+            tint="auto"
+            tintOpacity={scrolled ? 0.24 : 0}
+            frost={2}
+            refraction={1}
+            depth={16}
+            zoom={1.03}
+            dispersion={0.22}
+            shine={scrolled ? 1.2 : 0}
+            lightAngle={315}
+            shadow={scrolled ? 0.35 : 0}
+            saturation={1.3}
+            brightness={1.02}
+            elasticity={0.25}
+            interactive={false}
+            followPointer
+            adaptive
+            intro={false}
+            className={cn(
+              "transition-[height,padding,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] *:data-glass-stage:transition-opacity *:data-glass-stage:duration-500 *:data-glass-stage:ease-[cubic-bezier(0.22,1,0.36,1)]",
+              scrolled
+                ? "px-4 sm:px-5 data-[ink=dark]:text-[#14232A] data-[ink=light]:text-white *:data-glass-stage:opacity-100"
+                : "px-2.5 text-white! *:data-glass-stage:opacity-0"
+            )}
+          >
+            {navInner}
+          </GlassSurface>
+        </div>
       </header>
 
-      {/* Hairline UI Left Sheet rendered at z-40 (below header z-50) with no extra close button inside */}
+      {/* Detached mobile open/close button at z-50 so ONLY this button sits above the z-40 Sheet */}
+      <div
+        className={cn(
+          "pointer-events-none fixed top-0 right-0 left-0 z-50 w-full transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden",
+          scrolled ? "px-2.5 pt-3 sm:pt-3.5" : "px-0 pt-0"
+        )}
+      >
+        <div
+          className={cn(
+            "mx-auto flex w-full items-center justify-end transition-[max-width,height,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            scrolled ? "h-14 max-w-4xl px-4 sm:px-5" : "container h-18 px-2.5"
+          )}
+        >
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-haspopup="dialog"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className={cn(
+              "pointer-events-auto inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors hover:border-primary",
+              buttonTone
+            )}
+          >
+            <span className="relative block h-3.5 w-4" aria-hidden="true">
+              <motion.span
+                initial={false}
+                animate={
+                  mobileOpen ? { y: 0, rotate: 45 } : { y: -3.5, rotate: 0 }
+                }
+                transition={{ duration: 0.28, ease: EASE }}
+                className="absolute top-1/2 left-0 block h-[1.7px] w-4 -translate-y-1/2 rounded-full bg-current"
+              />
+              <motion.span
+                initial={false}
+                animate={
+                  mobileOpen ? { y: 0, rotate: -45 } : { y: 3.5, rotate: 0 }
+                }
+                transition={{ duration: 0.28, ease: EASE }}
+                className="absolute top-1/2 left-0 block h-[1.7px] w-4 -translate-y-1/2 rounded-full bg-current"
+              />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* Hairline UI Left Sheet rendered at z-40 (above z-30 header, below z-50 close button) */}
       <div className="md:hidden">
         <Sheet
           open={mobileOpen}
