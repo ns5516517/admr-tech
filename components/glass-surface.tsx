@@ -367,6 +367,10 @@ interface Sheet {
 }
 const MAX_PIECES = 16;
 const MAX_PIXELS = 3.2e6;
+const MOBILE_MAX_PIXELS = 7e5;
+const isMobileGlass = () =>
+  typeof window !== 'undefined' && (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
+const getMaxPixels = () => (isMobileGlass() ? MOBILE_MAX_PIXELS : MAX_PIXELS);
 const UNIT: Matrix = [1, 0, 0, 1];
 const PACES = [
   { detail: 1, share: 1 },
@@ -3621,9 +3625,9 @@ const refreshPlate = (sheet: Sheet, stage: Stage) => {
   };
   const moved = plate.area && !holds(plate.area, wanted);
   const roomy = areaAround(120);
-  const area = moved && plate.churn < 3 && !itemsIn(roomy).some(item => item.sealed) ? roomy : areaAround(8);
+  const area = moved && plate.churn < 12 && !itemsIn(roomy).some(item => item.sealed) ? roomy : areaAround(8);
   const list = itemsIn(area);
-  const scale = Math.min(engine.dpr * zoom * detail, Math.sqrt(MAX_PIXELS / (area.w * area.h)));
+  const scale = Math.min(engine.dpr * zoom * detail, Math.sqrt(getMaxPixels() / (area.w * area.h)));
   const began = performance.now();
   sheet.blind = list.some(item => item.sealed) || !copyPage(sheet, list, area, scale);
   if (plate.live) engine.spent += performance.now() - began;
@@ -3687,7 +3691,7 @@ const readInk = (sheet: Sheet, stage: Stage, now: number) => {
   if (!sheet.inkDue || !plate.sharp || !bodies.some(piece => piece.settings().adaptive)) return false;
   if (engine.probe || now < sheet.inkAt) return true;
   sheet.inkDue = false;
-  sheet.inkAt = now + 140;
+  sheet.inkAt = now + (isMobileGlass() ? 360 : 140);
   const { m } = map;
   const rects = bodies.map(({ x, y, w, h }) => ({
     x: map.x + m[0] * x + m[2] * y - w * 0.4,
@@ -3750,7 +3754,9 @@ const updatePanes = ({ look, canvas, bodies, outline, panes, blind, haze }: Shee
   });
 };
 
-const isVeiled = ({ host, page }: Sheet) => {
+const isVeiled = ({ host, canvas, page }: Sheet) => {
+  const stageEl = canvas.parentElement;
+  if (stageEl && getComputedStyle(stageEl).opacity === '0') return true;
   for (let node: Element | null = host; node && node !== page.root; node = parentOf(node)) {
     if (getComputedStyle(node).opacity === '0') return true;
   }
@@ -3777,7 +3783,7 @@ const drawSheet = (sheet: Sheet, stage: Stage, now: number) => {
   if (refreshed && paced && !changed) sheet.owed = true;
   else if (refreshed || changed || sheet.owed) {
     const { w, h } = sheet.view;
-    stage.draw(sheet, Math.min(engine.dpr * Math.max(sheet.gain, 0.5) * detail, Math.sqrt(MAX_PIXELS / (w * h))));
+    stage.draw(sheet, Math.min(engine.dpr * Math.max(sheet.gain, 0.5) * detail, Math.sqrt(getMaxPixels() / (w * h))));
     updatePanes(sheet);
     busy = !sheet.shown;
     Object.assign(sheet, { sign, detail, owed: false, inkDue: true, shown: true });
@@ -3800,7 +3806,7 @@ const update = (stage: Stage, now: number) => {
   if (engine.steady) tunePace(now, now - engine.time);
   engine.time = now;
   engine.detail = now - engine.moved > 160 ? 1 : PACES[engine.pace.level].detail;
-  engine.dpr = Math.min(window.devicePixelRatio || 1, 2);
+  engine.dpr = Math.min(window.devicePixelRatio || 1, isMobileGlass() ? 1.25 : 2);
   engine.turns.clear();
   engine.resting = performance.now() < engine.due;
   engine.spent = 0;

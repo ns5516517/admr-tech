@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Route } from "next";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -23,9 +23,23 @@ const NAV_LINKS: { num: string; label: string; href: Route; sectionId?: string }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+const MOBILE_GLASS_QUERY = "(pointer: coarse), (max-width: 767px)";
+const subscribeMobileGlass = (onChange: () => void) => {
+  const media = window.matchMedia(MOBILE_GLASS_QUERY);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+};
+const useIsMobileGlass = () =>
+  useSyncExternalStore(
+    subscribeMobileGlass,
+    () => window.matchMedia(MOBILE_GLASS_QUERY).matches,
+    () => false
+  );
+
 export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
+  const isMobileGlass = useIsMobileGlass();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [glassInk, setGlassInk] = useState<"light" | "dark">("light");
@@ -187,8 +201,8 @@ export function SiteHeader() {
             frost={2}
             refraction={1}
             depth={16}
-            zoom={1.03}
-            dispersion={0.22}
+            zoom={isMobileGlass ? 1 : 1.03}
+            dispersion={isMobileGlass ? 0 : 0.22}
             shine={scrolled ? 1.2 : 0}
             lightAngle={315}
             shadow={scrolled ? 0.35 : 0}
@@ -196,7 +210,7 @@ export function SiteHeader() {
             brightness={1.02}
             elasticity={0.25}
             interactive={false}
-            followPointer
+            followPointer={!isMobileGlass}
             adaptive
             intro={false}
             className={cn(
