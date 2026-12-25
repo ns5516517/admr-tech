@@ -1,5 +1,8 @@
 "use client";
 
+import type { Route } from "next";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, ArrowUp, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { useLenis } from "lenis/react";
 import { Button } from "@/components/button";
@@ -24,13 +27,13 @@ const VERTICALS = [
   { desktop: "Event Management", mobile: "Events" },
 ];
 
-const COMPANY_LINKS = [
-  { label: "About us", href: "#who-we-are" },
-  { label: "Our work", href: "#in-action" },
-  { label: "Clients", href: "#clients" },
-  { label: "Careers", href: "#contact" },
-  { label: "Blog", href: "#in-action" },
-  { label: "Contact", href: "#contact" },
+const COMPANY_LINKS: { label: string; href: Route; sectionId?: string }[] = [
+  { label: "About us", href: "/#who-we-are", sectionId: "#who-we-are" },
+  { label: "Our work", href: "/#in-action", sectionId: "#in-action" },
+  { label: "Clients", href: "/#clients", sectionId: "#clients" },
+  { label: "Careers", href: "/#contact", sectionId: "#contact" },
+  { label: "Blog", href: "/#in-action", sectionId: "#in-action" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const SOCIALS = [
@@ -43,10 +46,16 @@ const SOCIALS = [
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  const router = useRouter();
   const lenis = useLenis();
 
-  const scrollToSection = (href: string) => {
-    const target = document.querySelector(href);
+  const scrollToSection = (sectionId: string) => {
+    if (pathname !== "/") {
+      router.push(`/${sectionId}` as Route);
+      return;
+    }
+    const target = document.querySelector(sectionId);
     if (target instanceof HTMLElement) {
       if (lenis) {
         lenis.scrollTo(target, { offset: -68, duration: 1.1 });
@@ -228,16 +237,18 @@ export function SiteFooter() {
             <ul className="space-y-1.5 text-[12px] text-muted-foreground sm:text-[13px]">
               {COMPANY_LINKS.map((item) => (
                 <li key={item.label}>
-                  <a
+                  <Link
                     href={item.href}
                     onClick={(e) => {
-                      e.preventDefault();
-                      scrollToSection(item.href);
+                      if (item.sectionId && pathname === "/") {
+                        e.preventDefault();
+                        scrollToSection(item.sectionId);
+                      }
                     }}
                     className="transition-colors hover:text-foreground"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

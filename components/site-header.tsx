@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Route } from "next";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { motion } from "motion/react";
 import { useLenis } from "lenis/react";
@@ -10,17 +13,19 @@ import { Sheet } from "@/components/sheet";
 import { SiteLogo } from "@/components/site-logo";
 import { cn } from "@/lib/utils";
 
-const NAV_LINKS = [
-  { num: "01", label: "About", href: "#who-we-are" },
-  { num: "02", label: "Verticals", href: "#ecosystem" },
-  { num: "03", label: "Our Work", href: "#in-action" },
-  { num: "04", label: "Clients", href: "#clients" },
-  { num: "05", label: "Contact", href: "#contact" },
+const NAV_LINKS: { num: string; label: string; href: Route; sectionId?: string }[] = [
+  { num: "01", label: "About", href: "/#who-we-are", sectionId: "#who-we-are" },
+  { num: "02", label: "Verticals", href: "/#ecosystem", sectionId: "#ecosystem" },
+  { num: "03", label: "Our Work", href: "/#in-action", sectionId: "#in-action" },
+  { num: "04", label: "Clients", href: "/#clients", sectionId: "#clients" },
+  { num: "05", label: "Contact", href: "/contact" },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [glassInk, setGlassInk] = useState<"light" | "dark">("light");
@@ -66,10 +71,14 @@ export function SiteHeader() {
     };
   }, [lenis, mobileOpen]);
 
-  const handleScrollTo = (href: string) => {
+  const handleScrollTo = (sectionId: string) => {
     setMobileOpen(false);
+    if (pathname !== "/") {
+      router.push(sectionId === "#hero" ? "/" : (`/${sectionId}` as Route));
+      return;
+    }
     requestAnimationFrame(() => {
-      const target = document.querySelector(href);
+      const target = document.querySelector(sectionId);
       if (target instanceof HTMLElement) {
         if (lenis) {
           lenis.start();
@@ -83,35 +92,50 @@ export function SiteHeader() {
 
   const navInner = (
     <div className="flex w-full items-center justify-between gap-4">
-      <a
-        href="#hero"
+      <Link
+        href="/"
         onClick={(e) => {
-          e.preventDefault();
-          handleScrollTo("#hero");
+          if (pathname === "/") {
+            e.preventDefault();
+            handleScrollTo("#hero");
+          } else {
+            setMobileOpen(false);
+          }
         }}
         className="inline-flex shrink-0 items-center text-current focus-visible:outline-none"
         aria-label="ADMR Technologies Home"
       >
         <SiteLogo />
-      </a>
+      </Link>
 
       <nav
         className="hidden items-center gap-7 md:flex lg:gap-9"
         aria-label="Primary navigation"
       >
-        {NAV_LINKS.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            onClick={(e) => {
-              e.preventDefault();
-              handleScrollTo(link.href);
-            }}
-            className="text-[13px] font-medium whitespace-nowrap text-current opacity-85 transition-opacity duration-200 hover:opacity-100"
-          >
-            {link.label}
-          </a>
-        ))}
+        {NAV_LINKS.map((link) => {
+          const isActive = !link.sectionId && pathname === link.href;
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={isActive ? "page" : undefined}
+              onClick={(e) => {
+                if (link.sectionId && pathname === "/") {
+                  e.preventDefault();
+                  handleScrollTo(link.sectionId);
+                } else {
+                  setMobileOpen(false);
+                }
+              }}
+              className={cn(
+                "text-[13px] font-medium whitespace-nowrap text-current transition-opacity duration-200 hover:opacity-100",
+                isActive ? "opacity-100" : "opacity-85"
+              )}
+            >
+              {link.label}
+            </Link>
+          );
+        })}
       </nav>
 
       <div className="hidden shrink-0 md:flex">
@@ -286,27 +310,38 @@ export function SiteHeader() {
             className="flex flex-col divide-y divide-border/50 pt-2"
             aria-label="Mobile navigation"
           >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleScrollTo(link.href);
-                }}
-                className="group flex items-center justify-between py-4 text-foreground transition-colors hover:text-primary"
-              >
-                <span className="flex items-baseline gap-3">
-                  <span className="text-[11px] font-semibold tracking-wider text-primary">
-                    {link.num}
+            {NAV_LINKS.map((link) => {
+              const isActive = !link.sectionId && pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={(e) => {
+                    if (link.sectionId && pathname === "/") {
+                      e.preventDefault();
+                      handleScrollTo(link.sectionId);
+                    } else {
+                      setMobileOpen(false);
+                    }
+                  }}
+                  className={cn(
+                    "group flex items-center justify-between py-4 transition-colors hover:text-primary",
+                    isActive ? "text-primary" : "text-foreground"
+                  )}
+                >
+                  <span className="flex items-baseline gap-3">
+                    <span className="text-[11px] font-semibold tracking-wider text-primary">
+                      {link.num}
+                    </span>
+                    <span className="font-display text-2xl font-semibold tracking-tight">
+                      {link.label}
+                    </span>
                   </span>
-                  <span className="font-display text-2xl font-semibold tracking-tight">
-                    {link.label}
-                  </span>
-                </span>
-                <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
-              </a>
-            ))}
+                  <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
+                </Link>
+              );
+            })}
           </nav>
         </Sheet>
       </div>

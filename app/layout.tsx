@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Manrope, Outfit } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
@@ -36,13 +37,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={cn(
-        "h-full antialiased",
+        "antialiased",
         outfit.variable,
         manrope.variable,
         instrumentSerif.variable
       )}
     >
-      <body className="flex min-h-full flex-col bg-background font-sans text-foreground overflow-x-clip">
+      <body className="flex min-h-screen flex-col bg-background font-sans text-foreground overflow-x-clip">
         <SmoothScrollProvider>
           <SiteHeader />
           <main className="flex-1">{children}</main>
