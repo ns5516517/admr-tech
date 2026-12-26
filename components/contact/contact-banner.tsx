@@ -22,6 +22,7 @@ export function ContactBanner() {
           alt=""
           fill
           preload
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-center opacity-85"
         />

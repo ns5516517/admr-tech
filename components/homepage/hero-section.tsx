@@ -34,6 +34,7 @@ export function HeroSection() {
           alt=""
           fill
           preload
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-center"
         />

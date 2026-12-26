@@ -4,6 +4,7 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
+import { SitePreloader } from "@/components/preloader/site-preloader";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-screen flex-col bg-background font-sans text-foreground overflow-x-clip">
         <SmoothScrollProvider>
+          <SitePreloader variant="none" showOnEveryLoad />
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />
