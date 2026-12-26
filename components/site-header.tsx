@@ -11,11 +11,12 @@ import { Button } from "@/components/button";
 import GlassSurface from "@/components/glass-surface";
 import { Sheet } from "@/components/sheet";
 import { SiteLogo } from "@/components/site-logo";
+import { VERTICALS } from "@/lib/verticals";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS: { num: string; label: string; href: Route; sectionId?: string }[] = [
   { num: "01", label: "About", href: "/about" },
-  { num: "02", label: "Verticals", href: "/#ecosystem", sectionId: "#ecosystem" },
+  { num: "02", label: "Verticals", href: "/verticals" },
   { num: "03", label: "Our Work", href: "/#in-action", sectionId: "#in-action" },
   { num: "04", label: "Clients", href: "/#clients", sectionId: "#clients" },
   { num: "05", label: "Contact", href: "/contact" },
@@ -127,12 +128,17 @@ export function SiteHeader() {
         aria-label="Primary navigation"
       >
         {NAV_LINKS.map((link) => {
-          const isActive = !link.sectionId && pathname === link.href;
+          const isExact = !link.sectionId && pathname === link.href;
+          const isActive =
+            isExact ||
+            (!link.sectionId &&
+              link.href !== "/" &&
+              pathname.startsWith(`${link.href}/`));
           return (
             <Link
               key={link.href}
               href={link.href}
-              aria-current={isActive ? "page" : undefined}
+              aria-current={isExact ? "page" : undefined}
               onClick={(e) => {
                 if (link.sectionId && pathname === "/") {
                   e.preventDefault();
@@ -158,7 +164,10 @@ export function SiteHeader() {
           size="md"
           className="h-9 px-5 text-[12.5px] font-semibold"
           trailingIcon={<ArrowRight className="size-3.5" />}
-          onClick={() => handleScrollTo("#contact")}
+          onClick={() => {
+            setMobileOpen(false);
+            router.push("/contact");
+          }}
         >
           Let&apos;s Talk
         </Button>
@@ -312,7 +321,7 @@ export function SiteHeader() {
                 trailingIcon={<ArrowRight className="size-4" />}
                 onClick={() => {
                   close();
-                  handleScrollTo("#contact");
+                  router.push("/contact");
                 }}
               >
                 Let&apos;s Talk
@@ -325,35 +334,74 @@ export function SiteHeader() {
             aria-label="Mobile navigation"
           >
             {NAV_LINKS.map((link) => {
-              const isActive = !link.sectionId && pathname === link.href;
+              const isExact = !link.sectionId && pathname === link.href;
+              const isActive =
+                isExact ||
+                (!link.sectionId &&
+                  link.href !== "/" &&
+                  pathname.startsWith(`${link.href}/`));
               return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={(e) => {
-                    if (link.sectionId && pathname === "/") {
-                      e.preventDefault();
-                      handleScrollTo(link.sectionId);
-                    } else {
-                      setMobileOpen(false);
-                    }
-                  }}
-                  className={cn(
-                    "group flex items-center justify-between py-4 transition-colors hover:text-primary",
-                    isActive ? "text-primary" : "text-foreground"
+                <div key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={isExact ? "page" : undefined}
+                    onClick={(e) => {
+                      if (link.sectionId && pathname === "/") {
+                        e.preventDefault();
+                        handleScrollTo(link.sectionId);
+                      } else {
+                        setMobileOpen(false);
+                      }
+                    }}
+                    className={cn(
+                      "group flex items-center justify-between py-4 transition-colors hover:text-primary",
+                      isActive ? "text-primary" : "text-foreground"
+                    )}
+                  >
+                    <span className="flex items-baseline gap-3">
+                      <span className="text-[11px] font-semibold tracking-wider text-primary">
+                        {link.num}
+                      </span>
+                      <span className="font-display text-2xl font-semibold tracking-tight">
+                        {link.label}
+                      </span>
+                    </span>
+                    <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
+                  </Link>
+
+                  {link.href === "/verticals" && (
+                    <ul
+                      className="flex flex-col gap-0.5 pb-3 pl-7"
+                      aria-label="Verticals"
+                    >
+                      {VERTICALS.map((vertical) => {
+                        const verticalHref =
+                          `/verticals/${vertical.slug}` as Route;
+                        const isVerticalActive = pathname === verticalHref;
+                        return (
+                          <li key={vertical.slug}>
+                            <Link
+                              href={verticalHref}
+                              aria-current={
+                                isVerticalActive ? "page" : undefined
+                              }
+                              onClick={() => setMobileOpen(false)}
+                              className={cn(
+                                "flex items-center justify-between py-1.5 text-[13.5px] transition-colors hover:text-primary",
+                                isVerticalActive
+                                  ? "font-medium text-primary"
+                                  : "text-muted-foreground"
+                              )}
+                            >
+                              <span>{vertical.title}</span>
+                              <ArrowUpRight className="size-3.5 shrink-0 opacity-60" />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   )}
-                >
-                  <span className="flex items-baseline gap-3">
-                    <span className="text-[11px] font-semibold tracking-wider text-primary">
-                      {link.num}
-                    </span>
-                    <span className="font-display text-2xl font-semibold tracking-tight">
-                      {link.label}
-                    </span>
-                  </span>
-                  <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
-                </Link>
+                </div>
               );
             })}
           </nav>

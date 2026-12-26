@@ -18,13 +18,37 @@ import {
 import { Tooltip } from "@/components/tooltip";
 import { Separator } from "@/components/ui/separator";
 
-const VERTICALS = [
-  { desktop: "Digital Marketing", mobile: "Digital Marketing" },
-  { desktop: "Brand & Creatives", mobile: "Brand & Creatives" },
-  { desktop: "Media Planning & Buying", mobile: "Media Planning" },
-  { desktop: "Public Relations", mobile: "Public Relations" },
-  { desktop: "Celebrity & Influencer", mobile: "Influencer" },
-  { desktop: "Event Management", mobile: "Events" },
+const VERTICAL_LINKS: { slug: string; desktop: string; mobile: string }[] = [
+  {
+    slug: "digital-marketing",
+    desktop: "Digital Marketing",
+    mobile: "Digital Marketing",
+  },
+  {
+    slug: "brand-strategy-creatives",
+    desktop: "Brand & Creatives",
+    mobile: "Brand & Creatives",
+  },
+  {
+    slug: "media-planning-buying",
+    desktop: "Media Planning & Buying",
+    mobile: "Media Planning",
+  },
+  {
+    slug: "public-relations",
+    desktop: "Public Relations",
+    mobile: "Public Relations",
+  },
+  {
+    slug: "celebrity-influencer",
+    desktop: "Celebrity & Influencer",
+    mobile: "Influencer",
+  },
+  {
+    slug: "event-management",
+    desktop: "Event Management",
+    mobile: "Events",
+  },
 ];
 
 const COMPANY_LINKS: { label: string; href: Route; sectionId?: string }[] = [
@@ -142,17 +166,19 @@ export function SiteFooter() {
                 <Mail className="hidden size-3.5 shrink-0 text-primary md:block" />
                 support@admrtechnologies.com
               </a>
-              <a
-                href="#hero"
+              <Link
+                href="/"
                 onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTop();
+                  if (pathname === "/") {
+                    e.preventDefault();
+                    scrollToTop();
+                  }
                 }}
                 className="flex items-center gap-2 transition-colors hover:text-foreground"
               >
                 <Globe className="hidden size-3.5 shrink-0 text-primary md:block" />
                 www.admrtechnologies.com
-              </a>
+              </Link>
             </div>
             <div className="hidden pt-1.5 lg:block">
               <Button
@@ -160,7 +186,7 @@ export function SiteFooter() {
                 size="md"
                 className="h-9 px-5 text-[12px] font-semibold"
                 trailingIcon={<ArrowRight className="size-3.5" />}
-                onClick={() => scrollToSection("#contact")}
+                onClick={() => router.push("/contact")}
               >
                 Start a project
               </Button>
@@ -208,22 +234,23 @@ export function SiteFooter() {
           {/* Verticals */}
           <div className="order-4 space-y-3 md:order-1">
             <h3 className="text-[10.5px] font-semibold tracking-[0.18em] text-primary uppercase">
-              Verticals
+              <Link
+                href="/verticals"
+                className="transition-opacity hover:opacity-80"
+              >
+                Verticals
+              </Link>
             </h3>
             <ul className="space-y-1.5 text-[12px] text-muted-foreground sm:text-[13px]">
-              {VERTICALS.map((item) => (
-                <li key={item.desktop}>
-                  <a
-                    href="#ecosystem"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToSection("#ecosystem");
-                    }}
+              {VERTICAL_LINKS.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={`/verticals/${item.slug}` as Route}
                     className="transition-colors hover:text-foreground"
                   >
                     <span className="md:hidden">{item.mobile}</span>
                     <span className="hidden md:inline">{item.desktop}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -262,7 +289,7 @@ export function SiteFooter() {
             size="lg"
             className="h-12 w-full text-sm font-semibold"
             trailingIcon={<ArrowRight className="size-4" />}
-            onClick={() => scrollToSection("#contact")}
+            onClick={() => router.push("/contact")}
           >
             Start a project
           </Button>
@@ -279,12 +306,18 @@ export function SiteFooter() {
             CIN U63111UW2026PTC259604
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <a href="#contact" className="transition-colors hover:text-foreground">
+            <Link
+              href="/contact"
+              className="transition-colors hover:text-foreground"
+            >
               Privacy Policy
-            </a>
-            <a href="#contact" className="transition-colors hover:text-foreground">
+            </Link>
+            <Link
+              href="/contact"
+              className="transition-colors hover:text-foreground"
+            >
               Terms of Use
-            </a>
+            </Link>
             <button
               type="button"
               onClick={scrollToTop}

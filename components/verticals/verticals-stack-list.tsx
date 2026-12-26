@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -53,9 +54,13 @@ function StackedVerticalCard({
         style={{ scale }}
         className="origin-top will-change-transform"
       >
-        <div className="group grid grid-cols-1 gap-2 md:grid-cols-[minmax(0,1fr)_3.75rem] md:gap-2.5 lg:grid-cols-[minmax(0,1fr)_4.25rem]">
-          {/* Main horizontal list card */}
-          <div className="overflow-hidden rounded-3xl border border-border/50 bg-card text-card-foreground shadow-[0_14px_38px_-20px_color-mix(in_oklch,var(--foreground)_16%,transparent)] transition-[border-color] duration-300 group-hover:border-primary/40">
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-[minmax(0,1fr)_3.75rem] md:gap-2.5 lg:grid-cols-[minmax(0,1fr)_4.25rem]">
+          {/* Main horizontal list card linking to vertical detail page */}
+          <Link
+            href={`/verticals/${vertical.slug}` as Route}
+            aria-label={`View ${vertical.title} details`}
+            className="group/card block overflow-hidden rounded-3xl border border-border/50 bg-card text-card-foreground shadow-[0_14px_38px_-20px_color-mix(in_oklch,var(--foreground)_16%,transparent)] transition-[border-color] duration-300 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          >
             <div className="grid grid-cols-1 md:grid-cols-12">
               {/* Left media panel with PixelReveal */}
               <PixelReveal
@@ -74,7 +79,7 @@ function StackedVerticalCard({
                     alt={vertical.title}
                     fill
                     sizes="(min-width: 1024px) 34vw, (min-width: 768px) 40vw, 100vw"
-                    className="object-cover object-center transition-[filter,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[scale,filter] group-hover:scale-[1.045]"
+                    className="object-cover object-center transition-[filter,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[scale,filter] group-hover/card:scale-[1.045]"
                   />
                   <span
                     aria-hidden="true"
@@ -99,9 +104,16 @@ function StackedVerticalCard({
                       />
                       Vertical {vertical.roman}
                     </span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors duration-300 group-hover/card:text-primary"
+                    >
+                      Explore
+                      <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" />
+                    </span>
                   </div>
 
-                  <h3 className="font-display text-[clamp(1.4rem,2.5vw,2.05rem)] leading-[1.08] font-bold tracking-[-0.025em] text-foreground">
+                  <h3 className="font-display text-[clamp(1.4rem,2.5vw,2.05rem)] leading-[1.08] font-bold tracking-[-0.025em] text-foreground transition-colors duration-300 group-hover/card:text-primary">
                     {vertical.title}
                   </h3>
 
@@ -115,7 +127,7 @@ function StackedVerticalCard({
                   {vertical.chips.slice(0, 6).map((chip) => (
                     <span
                       key={chip}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background px-3 py-1 text-[11px] font-medium text-muted-foreground transition-colors group-hover:border-border"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background px-3 py-1 text-[11px] font-medium text-muted-foreground transition-colors group-hover/card:border-border"
                     >
                       <FourPointStarIcon
                         className="size-2.5 shrink-0 text-primary"
@@ -127,14 +139,14 @@ function StackedVerticalCard({
                 </div>
               </div>
             </div>
-          </div>
+          </Link>
 
           {/* Right signature vertical rotated rail (desktop) / compact action bar (mobile) */}
           <Link
             href="/contact"
             aria-label={`Enquire about ${vertical.title}`}
             className={cn(
-              "flex items-center justify-between gap-2 rounded-2xl border border-border/50 bg-card px-5 py-3.5 text-[11px] font-semibold tracking-[0.2em] text-foreground uppercase transition-colors duration-300",
+              "group/rail flex items-center justify-between gap-2 rounded-2xl border border-border/50 bg-card px-5 py-3.5 text-[11px] font-semibold tracking-[0.2em] text-foreground uppercase transition-colors duration-300",
               "hover:border-primary hover:bg-primary hover:text-primary-foreground",
               "md:flex-col md:justify-center md:gap-4 md:rounded-3xl md:px-0 md:py-5",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
@@ -142,7 +154,7 @@ function StackedVerticalCard({
           >
             <ArrowUpRight
               aria-hidden="true"
-              className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 md:order-1"
+              className="size-4 shrink-0 transition-transform duration-300 group-hover/rail:translate-x-0.5 group-hover/rail:-translate-y-0.5 md:order-1"
             />
             <span className="md:[writing-mode:vertical-rl] md:rotate-180">
               Start a project
