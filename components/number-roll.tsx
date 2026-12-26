@@ -134,7 +134,7 @@ const Digit = React.memo(function Digit({ digit, trend, duration, reduced, rollI
   };
 
   return (
-    <span className="relative inline-block [clip-path:inset(0)]">
+    <span className="relative inline-block overflow-clip">
       <span className="invisible">{digit}</span>
       <span
         ref={stripRef}
@@ -153,7 +153,7 @@ const Digit = React.memo(function Digit({ digit, trend, duration, reduced, rollI
 function Place({ enter, children }: { enter: boolean; children: React.ReactNode }) {
   const [entering] = React.useState(enter);
   return (
-    <span className={`inline-block ${entering ? "[clip-path:inset(0)] animate-[ui-col-in_500ms_cubic-bezier(0.16,1,0.3,1)_both]" : ""}`}>
+    <span className={`inline-block ${entering ? "overflow-clip animate-[ui-col-in_500ms_cubic-bezier(0.16,1,0.3,1)_both]" : ""}`}>
       {children}
     </span>
   );

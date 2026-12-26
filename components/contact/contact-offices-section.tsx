@@ -72,7 +72,7 @@ export function ContactOfficesSection() {
     <section
       id="offices"
       aria-labelledby="contact-offices-heading"
-      className="bg-background py-[clamp(2.25rem,4.5vw,4.25rem)] text-foreground"
+      className="bg-background py-[clamp(2.5rem,5.5vw,4.5rem)] text-foreground"
     >
       <div className="container mx-auto px-[clamp(0.75rem,2vw,1.5rem)]">
         <motion.div

@@ -28,7 +28,7 @@ export function ContactInfoStrip() {
   return (
     <section
       aria-label="Contact information"
-      className="bg-background pt-0 pb-[clamp(3rem,6.5vw,5.75rem)] text-foreground"
+      className="bg-background pt-0 pb-[clamp(2.5rem,5.5vw,4.5rem)] text-foreground"
     >
       <div className="container mx-auto px-[clamp(0.75rem,2vw,1.5rem)]">
         <motion.div

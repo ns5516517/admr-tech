@@ -270,7 +270,7 @@ export function AboutTeamSection() {
     <section
       id="team"
       aria-labelledby="about-team-heading"
-      className="border-t border-border/50 bg-background py-[clamp(3.5rem,7.5vw,6.5rem)] text-foreground"
+      className="border-t border-border/50 bg-background py-[clamp(2.5rem,5.5vw,4.5rem)] text-foreground"
     >
       <div className="container mx-auto px-[clamp(0.75rem,2vw,1.5rem)]">
         <div className="grid items-start gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-12">
@@ -375,7 +375,7 @@ export function AboutTeamSection() {
           {/* Right sticky stacking deck of split team cards */}
           <div
             ref={cardsRef}
-            className="flex min-w-0 flex-col gap-[clamp(1.75rem,3.5vw,3rem)] pb-[clamp(2rem,4vw,4rem)] [--team-stack-base:5.25rem] lg:col-span-7 lg:[--team-stack-base:7rem]"
+            className="flex min-w-0 flex-col gap-[clamp(1.75rem,3.5vw,3rem)] [--team-stack-base:5.25rem] lg:col-span-7 lg:[--team-stack-base:7rem]"
           >
             {TEAM_MEMBERS.map((member, index) => (
               <StackingTeamCard

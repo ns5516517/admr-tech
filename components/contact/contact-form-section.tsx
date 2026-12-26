@@ -88,7 +88,7 @@ export function ContactFormSection() {
   return (
     <section
       aria-labelledby="contact-form-heading"
-      className="bg-background pt-[clamp(3rem,6.5vw,5.75rem)] pb-[clamp(1.25rem,2.5vw,2rem)] text-foreground"
+      className="bg-background pt-[clamp(2.5rem,5.5vw,4.5rem)] pb-[clamp(1.25rem,2.5vw,2rem)] text-foreground"
     >
       <div className="container mx-auto px-[clamp(0.75rem,2vw,1.5rem)]">
         <div className="grid items-stretch gap-[clamp(1.25rem,2.5vw,2rem)] lg:grid-cols-12">

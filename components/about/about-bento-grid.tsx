@@ -19,7 +19,7 @@ export function AboutBentoGrid() {
   return (
     <section
       aria-labelledby="about-bento-heading"
-      className="bg-background py-[clamp(3rem,6.5vw,5.75rem)] text-foreground"
+      className="bg-background py-[clamp(2.5rem,5.5vw,4.5rem)] text-foreground"
     >
       <div className="container mx-auto px-[clamp(0.75rem,2vw,1.5rem)]">
         <div className="mb-[clamp(1.75rem,3vw,2.75rem)] space-y-2">
