@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 
 const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "variable",
   variable: "--font-outfit",
 });
 
