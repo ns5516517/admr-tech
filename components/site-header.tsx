@@ -14,7 +14,7 @@ import { SiteLogo } from "@/components/site-logo";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS: { num: string; label: string; href: Route; sectionId?: string }[] = [
-  { num: "01", label: "About", href: "/#who-we-are", sectionId: "#who-we-are" },
+  { num: "01", label: "About", href: "/about" },
   { num: "02", label: "Verticals", href: "/#ecosystem", sectionId: "#ecosystem" },
   { num: "03", label: "Our Work", href: "/#in-action", sectionId: "#in-action" },
   { num: "04", label: "Clients", href: "/#clients", sectionId: "#clients" },

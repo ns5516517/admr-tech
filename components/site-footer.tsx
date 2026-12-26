@@ -28,7 +28,7 @@ const VERTICALS = [
 ];
 
 const COMPANY_LINKS: { label: string; href: Route; sectionId?: string }[] = [
-  { label: "About us", href: "/#who-we-are", sectionId: "#who-we-are" },
+  { label: "About us", href: "/about" },
   { label: "Our work", href: "/#in-action", sectionId: "#in-action" },
   { label: "Clients", href: "/#clients", sectionId: "#clients" },
   { label: "Careers", href: "/#contact", sectionId: "#contact" },
