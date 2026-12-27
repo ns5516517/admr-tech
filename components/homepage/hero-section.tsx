@@ -1,15 +1,69 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Pause,
+  Play,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { Button } from "@/components/button";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function HeroSection() {
+export type HeroMedia =
+  | {
+      type: "image";
+      src: string;
+      alt: string;
+    }
+  | {
+      type: "video";
+      src: string;
+      alt: string;
+      poster?: string;
+    };
+
+const DEFAULT_HERO_MEDIA: HeroMedia = {
+  type: "image",
+  src: "/images/hero-creator-pdf.jpg",
+  alt: "Creator-led campaigns by ADMR Technologies",
+};
+
+export function HeroSection({
+  media = DEFAULT_HERO_MEDIA,
+}: {
+  media?: HeroMedia;
+} = {}) {
   const lenis = useLenis();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [muted, setMuted] = useState(true);
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+      setPaused(false);
+    } else {
+      video.pause();
+      setPaused(true);
+    }
+  };
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+  };
 
   const scrollTo = (selector: string) => {
     const el = document.querySelector(selector);
@@ -145,22 +199,71 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right column: EXACT PDF creator image + floating white NOW LIVE box ONLY */}
+          {/* Right column: single media slot supporting either image or video */}
           <motion.div
             initial={{ opacity: 0, scale: 0.98, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.12, ease: EASE }}
             className="relative mx-auto mt-2 w-full max-w-90 md:col-span-5 md:mt-0 md:mr-0 md:ml-auto md:max-w-77.5 lg:max-w-86.25 xl:max-w-92.5"
           >
-            <div className="relative aspect-720/1026 w-full overflow-hidden rounded-[22px] sm:rounded-[26px]">
-              <Image
-                src="/images/hero-creator-pdf.jpg"
-                alt="Creator-led campaigns by ADMR Technologies"
-                fill
-                preload
-                sizes="(max-width: 768px) 92vw, (max-width: 1024px) 38vw, 370px"
-                className="object-cover object-center"
-              />
+            <div className="dark relative aspect-720/1026 w-full overflow-hidden rounded-[22px] bg-background sm:rounded-[26px]">
+              {media.type === "video" ? (
+                <>
+                  <video
+                    ref={videoRef}
+                    src={media.src}
+                    poster={media.poster}
+                    autoPlay
+                    loop
+                    muted={muted}
+                    playsInline
+                    preload="metadata"
+                    aria-label={media.alt}
+                    onPlay={() => setPaused(false)}
+                    onPause={() => setPaused(true)}
+                    className="size-full object-cover object-center"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-background/55 to-transparent"
+                  />
+                  <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={togglePlay}
+                      aria-label={paused ? "Play video" : "Pause video"}
+                      className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-border/70 bg-background/65 text-foreground backdrop-blur-sm transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                    >
+                      {paused ? (
+                        <Play className="size-3.5 translate-x-px" aria-hidden="true" />
+                      ) : (
+                        <Pause className="size-3.5" aria-hidden="true" />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={toggleMute}
+                      aria-label={muted ? "Unmute video" : "Mute video"}
+                      className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-border/70 bg-background/65 text-foreground backdrop-blur-sm transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                    >
+                      {muted ? (
+                        <VolumeX className="size-3.5" aria-hidden="true" />
+                      ) : (
+                        <Volume2 className="size-3.5" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <Image
+                  src={media.src}
+                  alt={media.alt}
+                  fill
+                  preload
+                  sizes="(max-width: 768px) 92vw, (max-width: 1024px) 38vw, 370px"
+                  className="object-cover object-center"
+                />
+              )}
             </div>
 
             {/* Single white floating box — light tokens (not nested inside .dark) */}

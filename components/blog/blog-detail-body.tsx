@@ -7,10 +7,17 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Clock } from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { BlogSidebar } from "@/components/blog/blog-sidebar";
+import { PixelReveal, type PixelCorner } from "@/components/pixel-reveal";
 import { FourPointStarIcon } from "@/components/social-icons";
 import type { BlogPost } from "@/lib/blog";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const CORNERS: { corner: PixelCorner; waveOrigin: PixelCorner }[] = [
+  { corner: "bottom-right", waveOrigin: "top-left" },
+  { corner: "bottom-left", waveOrigin: "top-right" },
+  { corner: "top-right", waveOrigin: "bottom-left" },
+];
 
 export function BlogDetailBody({
   post,
@@ -209,21 +216,32 @@ export function BlogDetailBody({
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  {related.map((item) => (
+                  {related.map((item, idx) => (
                     <Link
                       key={item.slug}
                       href={`/blog/${item.slug}` as Route}
                       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-card transition-[border-color] duration-300 hover:border-primary/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                     >
-                      <div className="relative aspect-16/10 w-full overflow-hidden bg-secondary">
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          sizes="(min-width: 640px) 280px, 100vw"
-                          className="object-cover object-center transition-[filter,scale] duration-500 group-hover:scale-[1.05]"
-                        />
-                      </div>
+                      <PixelReveal
+                        cellSize={40}
+                        corner={CORNERS[idx % CORNERS.length].corner}
+                        waveOrigin={CORNERS[idx % CORNERS.length].waveOrigin}
+                        maskClassName="bg-card"
+                        duration={500}
+                        stagger={380}
+                        amount={0.25}
+                        className="bg-secondary"
+                      >
+                        <div className="relative aspect-16/10 w-full overflow-hidden bg-secondary">
+                          <Image
+                            src={item.image}
+                            alt={item.title}
+                            fill
+                            sizes="(min-width: 640px) 280px, 100vw"
+                            className="object-cover object-center transition-[filter,scale] duration-500 group-hover:scale-[1.05]"
+                          />
+                        </div>
+                      </PixelReveal>
                       <div className="flex flex-1 flex-col justify-between gap-3 p-4">
                         <div className="flex flex-col gap-1.5">
                           <span className="inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.14em] text-primary uppercase">

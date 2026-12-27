@@ -213,6 +213,242 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>Pair hospitality with frictionless QR check-ins and post-event follow-ups so experiential impact shows up clearly in revenue attribution.</p>
     `,
   },
+  {
+    slug: "creative-testing-sprints",
+    issue: "07",
+    title: "How Weekly Creative Sprints Lower Acquisition Cost",
+    excerpt:
+      "Structured hook, visual, and landing-page iteration keeps paid social campaigns fresh before ad fatigue erodes ROAS.",
+    category: "Digital Marketing",
+    tags: ["Performance", "Video", "Growth"],
+    dateLabel: "October 03, 2026",
+    day: "03",
+    monthYear: "Oct, 26",
+    readTime: "4 min read",
+    image: "/images/process-2.jpg",
+    author: {
+      name: "Aarav Mehta",
+      role: "Performance Lead",
+      avatar: "/images/team-1.jpg",
+    },
+    contentHtml: `
+      <figure>
+        <img src="/images/process-2.jpg" alt="Creative testing workshop" />
+        <figcaption>Testing hooks weekly beats rebuilding entire campaigns every quarter.</figcaption>
+      </figure>
+      <p>Ad fatigue hits silently. Before CPM spikes become painful, disciplined teams rotate opening hooks, aspect ratios, and proof points every seven days.</p>
+      <h3>01. Isolate One Variable at a Time</h3>
+      <p>Test headline framing separately from imagery so winning signals actually transfer across future launches.</p>
+    `,
+  },
+  {
+    slug: "real-estate-launch-playbooks",
+    issue: "08",
+    title: "Orchestrating High-Intent Real Estate Launches",
+    excerpt:
+      "Synchronizing outdoor corridors, digital lead scoring, and VIP previews to compress booking timelines in competitive NCR micro-markets.",
+    category: "Media Planning",
+    tags: ["OOH", "Media Mix", "Growth"],
+    dateLabel: "September 24, 2026",
+    day: "24",
+    monthYear: "Sep, 26",
+    readTime: "6 min read",
+    image: "/images/sector-real-estate.jpg",
+    author: {
+      name: "Rohan Verma",
+      role: "Media Strategy Head",
+      avatar: "/images/team-3.jpg",
+    },
+    contentHtml: `
+      <figure>
+        <img src="/images/sector-real-estate.jpg" alt="Real estate launch campaign" />
+        <figcaption>Prime transit visibility paired with rapid CRM follow-up converts walk-ins faster.</figcaption>
+      </figure>
+      <p>Property buyers research digitally for weeks before stepping into an experience centre. Unifying outdoor prestige with instant digital retargeting keeps your project top-of-mind.</p>
+    `,
+  },
+  {
+    slug: "visual-identity-refresh-guide",
+    issue: "09",
+    title: "When to Refresh a Brand Identity — And When Not To",
+    excerpt:
+      "Auditing recall equity before touching logos, palettes, or typography so modernization builds on trust instead of erasing it.",
+    category: "Brand & Creatives",
+    tags: ["Identity", "Design", "Positioning"],
+    dateLabel: "September 15, 2026",
+    day: "15",
+    monthYear: "Sep, 26",
+    readTime: "5 min read",
+    image: "/images/process-3.jpg",
+    author: {
+      name: "Neha Kapoor",
+      role: "Creative Director",
+      avatar: "/images/team-2.jpg",
+    },
+    contentHtml: `
+      <figure>
+        <img src="/images/process-3.jpg" alt="Brand identity system design" />
+        <figcaption>Protect recognizable equity while sharpening typography and layout rhythm.</figcaption>
+      </figure>
+      <p>A refresh should clarify what already makes your business memorable — not chase whatever template trend dominates design feeds this year.</p>
+    `,
+  },
+  {
+    slug: "crisis-communications-readiness",
+    issue: "10",
+    title: "Building a Calm Crisis Communications Playbook",
+    excerpt:
+      "Prepared response tiers, spokesperson alignment, and real-time sentiment tracking keep fast escalations from defining your brand.",
+    category: "Public Relations",
+    tags: ["Corporate PR", "Reputation", "Editorial"],
+    dateLabel: "September 06, 2026",
+    day: "06",
+    monthYear: "Sep, 26",
+    readTime: "5 min read",
+    image: "/images/contact-window.jpg",
+    author: {
+      name: "Simran Bhatia",
+      role: "PR & Comms Lead",
+      avatar: "/images/team-4.jpg",
+    },
+    contentHtml: `
+      <figure>
+        <img src="/images/contact-window.jpg" alt="Strategic communications team meeting" />
+        <figcaption>Speed with clarity beats defensive silence in every public escalation.</figcaption>
+      </figure>
+      <p>The best crisis communications happen months before an issue arises — establishing approval ladders, factual holding lines, and trusted journalist contacts.</p>
+    `,
+  },
+  {
+    slug: "automotive-experiential-launches",
+    issue: "11",
+    title: "Turning Automotive Test Drives Into Brand Advocacy",
+    excerpt:
+      "How curated driving routes, creator ride-alongs, and crisp video capture multiply showroom excitement across regions.",
+    category: "Events",
+    tags: ["Experiential", "Video", "Launches"],
+    dateLabel: "August 28, 2026",
+    day: "28",
+    monthYear: "Aug, 26",
+    readTime: "4 min read",
+    image: "/images/sector-automobile.jpg",
+    author: {
+      name: "Rohan Verma",
+      role: "Media Strategy Head",
+      avatar: "/images/team-3.jpg",
+    },
+    contentHtml: `
+      <figure>
+        <img src="/images/sector-automobile.jpg" alt="Automotive brand launch showcase" />
+        <figcaption>Hands-on driving experiences generate genuine reviews and social momentum.</figcaption>
+      </figure>
+      <p>When prospects physically experience craftsmanship, skepticism drops. Capture authentic first impressions on site to extend the event's reach nationally.</p>
+    `,
+  },
+  {
+    slug: "short-form-video-ugc-frameworks",
+    issue: "12",
+    title: "Structuring UGC Scripts That Don't Sound Like Ads",
+    excerpt:
+      "Simple problem-proof-payoff beats tailored for Reels and Shorts that consistently outperform polished studio spots in paid feeds.",
+    category: "Influencer",
+    tags: ["UGC", "Creators", "Video"],
+    dateLabel: "August 19, 2026",
+    day: "19",
+    monthYear: "Aug, 26",
+    readTime: "4 min read",
+    image: "/images/hero-creator-pdf.jpg",
+    author: {
+      name: "Neha Kapoor",
+      role: "Creative Director",
+      avatar: "/images/team-2.jpg",
+    },
+    contentHtml: `
+      <figure>
+        <img src="/images/hero-creator-pdf.jpg" alt="Creator filming short-form video" />
+        <figcaption>Natural pacing and relatable hooks win the first two seconds of attention.</figcaption>
+      </figure>
+      <p>Great creator briefs focus on honest product tension and lived moments instead of rigid teleprompter reads.</p>
+    `,
+  },
+  {
+    slug: "ott-connected-tv-media-buying",
+    issue: "13",
+    title: "Where Connected TV Fits in a Modern Media Plan",
+    excerpt:
+      "Blending big-screen living room attention with household-level targeting and frequency caps that linear television can't match.",
+    category: "Media Planning",
+    tags: ["Media Mix", "Attribution", "Growth"],
+    dateLabel: "August 10, 2026",
+    day: "10",
+    monthYear: "Aug, 26",
+    readTime: "5 min read",
+    image: "/images/media-360.jpg",
+    author: {
+      name: "Rohan Verma",
+      role: "Media Strategy Head",
+      avatar: "/images/team-3.jpg",
+    },
+    contentHtml: `
+      <figure>
+        <img src="/images/media-360.jpg" alt="360 degree media planning overview" />
+        <figcaption>Connected TV bridges cinematic storytelling with digital accountability.</figcaption>
+      </figure>
+      <p>As cord-cutting accelerates across urban households, OTT and CTV inventory let brands pair high-impact storytelling with controlled frequency.</p>
+    `,
+  },
+  {
+    slug: "hospitality-brand-storytelling",
+    issue: "14",
+    title: "Story-Led Marketing for Hospitality & Lifestyle Brands",
+    excerpt:
+      "Selling atmosphere, craft, and anticipation through cohesive editorial photography, PR features, and curated creator stays.",
+    category: "Brand & Creatives",
+    tags: ["Positioning", "Creators", "Editorial"],
+    dateLabel: "August 01, 2026",
+    day: "01",
+    monthYear: "Aug, 26",
+    readTime: "5 min read",
+    image: "/images/sector-hospitality.jpg",
+    author: {
+      name: "Simran Bhatia",
+      role: "PR & Comms Lead",
+      avatar: "/images/team-4.jpg",
+    },
+    contentHtml: `
+      <figure>
+        <img src="/images/sector-hospitality.jpg" alt="Hospitality brand experience" />
+        <figcaption>Mood, light, and tactile details drive desire long before a room is booked.</figcaption>
+      </figure>
+      <p>Guests choose experiences they can already picture themselves inside. Align press narratives, creator stays, and direct booking landing pages around one cohesive mood.</p>
+    `,
+  },
+  {
+    slug: "b2b-linkedin-demand-generation",
+    issue: "15",
+    title: "Turning LinkedIn Into a Predictable B2B Pipeline Engine",
+    excerpt:
+      "Combining executive thought leadership, account-based targeting, and crisp proof assets to earn qualified conversations.",
+    category: "Digital Marketing",
+    tags: ["Performance", "Attribution", "Positioning"],
+    dateLabel: "July 21, 2026",
+    day: "21",
+    monthYear: "Jul, 26",
+    readTime: "5 min read",
+    image: "/images/process-4.jpg",
+    author: {
+      name: "Aarav Mehta",
+      role: "Performance Lead",
+      avatar: "/images/team-1.jpg",
+    },
+    contentHtml: `
+      <figure>
+        <img src="/images/process-4.jpg" alt="B2B campaign analytics dashboard" />
+        <figcaption>Consistent founder commentary warms target accounts before outbound ever arrives.</figcaption>
+      </figure>
+      <p>Modern B2B buyers complete most of their evaluation silently. Steady insights and targeted ABM retargeting earn trust before a demo form is filled.</p>
+    `,
+  },
 ];
 
 export const BLOG_CATEGORIES = [
