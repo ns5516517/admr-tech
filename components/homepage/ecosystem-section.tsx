@@ -1,20 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { useLenis } from "lenis/react";
 import { Button } from "@/components/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  type CarouselApi,
-} from "@/components/ui/carousel";
-import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -203,29 +201,48 @@ function VerticalCard({
   );
 }
 
+function MobileStackedCard({
+  vertical,
+  index,
+  total,
+  progress,
+  onLearnMore,
+}: {
+  vertical: VerticalItem;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  onLearnMore: () => void;
+}) {
+  const start = total > 1 ? index / (total - 1) : 0;
+  const targetScale = 1 - (total - 1 - index) * 0.02;
+  const scale = useTransform(progress, [start * 0.85, 1], [1, targetScale]);
+
+  return (
+    <div
+      style={{
+        top: `calc(5.25rem + ${index * 12}px)`,
+        zIndex: index + 1,
+      }}
+      className="sticky"
+    >
+      <motion.div
+        style={{ scale }}
+        className="origin-top will-change-transform"
+      >
+        <VerticalCard vertical={vertical} onLearnMore={onLearnMore} />
+      </motion.div>
+    </div>
+  );
+}
+
 export function EcosystemSection() {
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
-  const [count, setCount] = useState(VERTICALS.length);
+  const mobileStackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: mobileStackRef,
+    offset: ["start 100px", "end end"],
+  });
   const lenis = useLenis();
-
-  useEffect(() => {
-    if (!api) return;
-
-    const handleSelect = () => {
-      setCount(api.scrollSnapList().length);
-      setCurrent(api.selectedScrollSnap());
-    };
-
-    handleSelect();
-    api.on("select", handleSelect);
-    api.on("reInit", handleSelect);
-
-    return () => {
-      api.off("select", handleSelect);
-      api.off("reInit", handleSelect);
-    };
-  }, [api]);
 
   const scrollTo = (selector: string) => {
     const el = document.querySelector(selector);
@@ -285,56 +302,21 @@ export function EcosystemSection() {
           </div>
         </motion.div>
 
-        {/* Mobile shadcn Carousel — edge-to-edge swipe with px-2.5 only at start and end */}
-        <div className="md:hidden">
-          <Carousel
-            setApi={setApi}
-            opts={{
-              align: "start",
-              containScroll: "trimSnaps",
-              dragFree: false,
-            }}
-            className="-mx-2.5"
-          >
-            <CarouselContent className="ml-0 gap-4 pl-2.5">
-              {VERTICALS.map((vertical, idx) => (
-                <CarouselItem
-                  key={vertical.title}
-                  className={cn(
-                    "basis-[84%] pl-0 sm:basis-[58%]",
-                    idx === VERTICALS.length - 1 && "mr-2.5"
-                  )}
-                >
-                  <VerticalCard
-                    vertical={vertical}
-                    onLearnMore={() => scrollTo("#contact")}
-                  />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
-
-          {/* Swipe hint + live carousel dot indicator */}
-          <div className="mt-5 flex items-center justify-between">
-            <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-muted-foreground">
-              Swipe to see all six
-              <ArrowRight className="size-3.5 text-primary" />
-            </p>
-            <div className="flex items-center gap-1.5" aria-label="Slide pagination">
-              {Array.from({ length: count }).map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => api?.scrollTo(idx)}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  className={cn(
-                    "h-1.5 cursor-pointer rounded-full transition-all duration-300",
-                    current === idx ? "w-5 bg-primary" : "w-1.5 bg-border"
-                  )}
-                />
-              ))}
-            </div>
-          </div>
+        {/* Mobile sticky stacked deck */}
+        <div
+          ref={mobileStackRef}
+          className="flex flex-col gap-5 md:hidden"
+        >
+          {VERTICALS.map((vertical, idx) => (
+            <MobileStackedCard
+              key={vertical.title}
+              vertical={vertical}
+              index={idx}
+              total={VERTICALS.length}
+              progress={scrollYProgress}
+              onLearnMore={() => scrollTo("#contact")}
+            />
+          ))}
         </div>
 
         {/* Tablet & Desktop Grid */}
