@@ -307,13 +307,13 @@ export function SiteFooter() {
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <Link
-              href="/contact"
+              href="/privacy-policy"
               className="transition-colors hover:text-foreground"
             >
               Privacy Policy
             </Link>
             <Link
-              href="/contact"
+              href="/terms-of-use"
               className="transition-colors hover:text-foreground"
             >
               Terms of Use
