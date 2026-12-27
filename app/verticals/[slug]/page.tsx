@@ -55,7 +55,7 @@ function VerticalDetailFallback() {
         </div>
 
         <div className="container mx-auto flex flex-col items-center justify-center px-[clamp(0.75rem,2vw,1.5rem)] pt-[clamp(6.5rem,11vw,9.5rem)] pb-[clamp(3.5rem,7vw,6.25rem)] text-center">
-          <div className="flex w-full max-w-5xl flex-col items-center gap-[clamp(1.1rem,2.4vw,2rem)]">
+          <div className="flex w-full flex-col items-center gap-[clamp(1.1rem,2.4vw,2rem)]">
             <Skeleton
               shape="line"
               width="7rem"
@@ -66,7 +66,7 @@ function VerticalDetailFallback() {
             <div className="flex w-full justify-center py-1">
               <Skeleton
                 shape="block"
-                width="min(100%, 34rem)"
+                width="72%"
                 height="clamp(2rem,5.8vw,5rem)"
                 className="rounded-md bg-foreground/10"
               />
@@ -118,7 +118,7 @@ function VerticalDetailFallback() {
         className="bg-background py-[clamp(2.5rem,5.5vw,4.5rem)]"
       >
         <div className="container mx-auto px-[clamp(0.75rem,2vw,1.5rem)]">
-          <div className="mx-auto flex max-w-4xl flex-col gap-5">
+          <div className="flex w-full flex-col gap-5">
             <Skeleton shape="line" width="52%" height={28} />
             <Skeleton shape="line" width="100%" height={14} />
             <Skeleton shape="line" width="92%" height={14} />
@@ -131,7 +131,7 @@ function VerticalDetailFallback() {
             <Skeleton
               shape="block"
               width="100%"
-              height="clamp(14rem, 42vw, 28rem)"
+              height="clamp(13rem, 30vw, 26rem)"
               className="mt-4 rounded-[clamp(1rem,2vw,1.5rem)]"
             />
           </div>

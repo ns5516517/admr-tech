@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { MODAL_ROOT, SCRIM, useModal } from "./modal";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { EASE_OUT, INTERACTION_FOCUS, INTERACTION_PRESS, projectInertia, rubberBand, useInteractionReducedMotion } from "./ui-interaction-motion";
 
 /* ─────────────────────────────────────────────────────────
@@ -186,9 +187,12 @@ export function Sheet({
                     </button>
                   )}
                 </div>
-                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4 text-[13.5px] leading-relaxed text-foreground">
+                <ScrollArea
+                  className="min-h-0 flex-1"
+                  viewportClassName="px-5 pb-4 text-[13.5px] leading-relaxed text-foreground"
+                >
                   {typeof children === "function" ? children({ close }) : children}
-                </div>
+                </ScrollArea>
                 {footerNode !== undefined && <div className="flex flex-col-reverse gap-2 border-t border-border px-5 py-4 sm:flex-row sm:justify-end">{footerNode}</div>}
               </div>
             </div>

@@ -194,6 +194,13 @@
     color: var(--color-primary);
     text-decoration-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
   }
+
+  .typeset-vertical :where(img, video) {
+    width: 100%;
+    max-height: clamp(14rem, 32vw, 28rem);
+    border-radius: var(--radius-3xl);
+    object-fit: cover;
+  }
 }
 
 @layer base {
@@ -205,6 +212,15 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* Fluid 20px -> 30px side gutter from 426px through 1536px.
+   Unlayered so it overrides per-section utility px-* only inside this range,
+   leaving mobile (<= 425px) and wide desktop (> 1536px) unchanged. */
+@media (min-width: 426px) and (max-width: 1536px) {
+  .container {
+    padding-inline: clamp(20px, calc(16.16px + 0.901vw), 30px);
   }
 }
 

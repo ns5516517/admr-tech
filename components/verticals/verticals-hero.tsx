@@ -173,13 +173,13 @@ export function VerticalsHero() {
             Our Verticals · 01 — 06
           </motion.span>
 
-          <div className="mt-[clamp(1.25rem,2.4vw,1.85rem)] overflow-hidden py-1">
+          <div className="mt-[clamp(1.25rem,2.4vw,1.85rem)] py-1">
             <motion.h1
               id="verticals-hero-heading"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.06, ease: EASE }}
-              className="font-display text-[clamp(2.65rem,6.8vw,5.9rem)] leading-[0.98] font-bold tracking-[-0.035em] text-foreground"
+              className="font-display text-[clamp(2.65rem,6.8vw,5.9rem)] leading-[1.08] font-bold tracking-[-0.035em] text-foreground"
             >
               Every channel.
               <br />

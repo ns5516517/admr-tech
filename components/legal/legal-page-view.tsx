@@ -139,16 +139,16 @@ export function LegalPageView({
               {doc.eyebrow}
             </motion.span>
 
-            <div className="overflow-hidden py-1">
+            <div className="py-1">
               <motion.h1
                 id="legal-banner-heading"
                 initial={{ opacity: 0, y: 28 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.05, ease: EASE }}
-                className="font-display text-[clamp(2.4rem,6.2vw,5.25rem)] leading-[0.98] font-bold tracking-[-0.03em] text-foreground"
+                className="font-display text-[clamp(2.4rem,6.2vw,5.25rem)] leading-[1.08] font-bold tracking-[-0.03em] text-foreground"
               >
                 {doc.titleLead}{" "}
-                <span className="font-serif text-[1.06em] leading-[0.95] font-normal italic text-primary">
+                <span className="font-serif text-[1.06em] leading-[1.04] font-normal italic text-primary">
                   {doc.titleAccent}
                 </span>
               </motion.h1>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { motion } from "motion/react";
 import { PixelReveal, type PixelCorner } from "@/components/pixel-reveal";
 import { FourPointStarIcon } from "@/components/social-icons";
@@ -115,10 +115,6 @@ export function ContactOfficesSection() {
               in Noida and registered office in Ghaziabad.
             </p>
 
-            <div className="flex items-center gap-2 pt-1 text-[11.5px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
-              <MapPin className="size-3.5 text-primary" aria-hidden="true" />
-              <span>02 Locations · Uttar Pradesh, India</span>
-            </div>
           </motion.div>
 
           {/* Right editorial office rows */}

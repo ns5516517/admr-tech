@@ -109,13 +109,13 @@ export function AboutHero() {
 
           {/* Right headline + staggered copy & CTA */}
           <div className="flex flex-col gap-[clamp(2rem,4vw,3.5rem)] lg:col-span-8">
-            <div className="overflow-hidden py-1">
+            <div className="py-1">
               <motion.h1
                 id="about-hero-heading"
                 initial={{ opacity: 0, y: 28 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.1, ease: EASE }}
-                className="max-w-3xl font-display text-[clamp(2rem,4.2vw,3.6rem)] leading-[1.06] font-bold tracking-[-0.03em] text-foreground"
+                className="max-w-3xl font-display text-[clamp(2rem,4.2vw,3.6rem)] leading-[1.1] font-bold tracking-[-0.03em] text-foreground"
               >
                 One integrated agency uniting{" "}
                 <span className="font-serif text-[1.08em] font-normal italic text-primary">

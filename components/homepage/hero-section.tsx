@@ -110,7 +110,7 @@ export function HeroSection() {
             </div>
 
             {/* Desktop/Tablet circular seal in normal flow BELOW buttons so it can NEVER overlap buttons or NOW LIVE card */}
-            <div className="mt-6 hidden justify-end pr-16 md:flex lg:mt-4 lg:pr-24 xl:pr-28">
+            <div className="mt-6 hidden justify-end md:flex lg:mt-4 pr-2">
               <button
                 type="button"
                 onClick={() => scrollTo("#ecosystem")}
@@ -150,7 +150,7 @@ export function HeroSection() {
             initial={{ opacity: 0, scale: 0.98, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.12, ease: EASE }}
-            className="relative mx-auto mt-2 w-full max-w-90 md:col-span-5 md:mt-0 md:ml-auto md:max-w-77.5 lg:max-w-86.25 xl:max-w-92.5"
+            className="relative mx-auto mt-2 w-full max-w-90 md:col-span-5 md:mt-0 md:mr-0 md:ml-auto md:max-w-77.5 lg:max-w-86.25 xl:max-w-92.5"
           >
             <div className="relative aspect-720/1026 w-full overflow-hidden rounded-[22px] sm:rounded-[26px]">
               <Image
@@ -211,24 +211,24 @@ export function HeroSection() {
         </div>
 
         {/* Bottom metadata bar */}
-        <div className="dark mt-6 flex flex-col items-start justify-between gap-2 border-t border-border pt-4 text-[11px] text-muted-foreground sm:flex-row sm:items-center sm:text-[11.5px] lg:mt-8">
+        <div className="dark mt-6 flex flex-col items-start justify-between gap-2 border-t border-border pt-4 text-[12.5px] text-muted-foreground sm:flex-row sm:items-center sm:text-[13.5px] lg:mt-8 lg:text-[14.5px]">
           <p>
             A unit of{" "}
             <strong className="font-semibold text-foreground">
               MONARCH INDIA
             </strong>{" "}
             —{" "}
-            <span className="font-serif text-[1.15em] italic text-primary">
+            <span className="font-serif text-[1.2em] italic text-primary">
               connecting the means
             </span>
           </p>
           <button
             type="button"
             onClick={() => scrollTo("#who-we-are")}
-            className="hidden cursor-pointer items-center gap-1.5 text-[10px] font-semibold tracking-[0.2em] text-foreground/85 uppercase transition-colors hover:text-foreground sm:inline-flex"
+            className="hidden cursor-pointer items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-foreground/85 uppercase transition-colors hover:text-foreground sm:inline-flex lg:text-[12px]"
           >
             Scroll
-            <ArrowDown className="size-3.5 text-primary" />
+            <ArrowDown className="size-4 text-primary lg:size-4.5" />
           </button>
         </div>
       </div>

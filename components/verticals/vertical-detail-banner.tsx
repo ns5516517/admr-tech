@@ -39,7 +39,7 @@ export function VerticalDetailBanner({ vertical }: { vertical: Vertical }) {
       </div>
 
       <div className="container mx-auto flex flex-col items-center justify-center px-[clamp(0.75rem,2vw,1.5rem)] pt-[clamp(6.5rem,11vw,9.5rem)] pb-[clamp(3.5rem,7vw,6.25rem)] text-center">
-        <div className="flex max-w-5xl flex-col items-center gap-[clamp(1.1rem,2.4vw,2rem)]">
+        <div className="flex w-full flex-col items-center gap-[clamp(1.1rem,2.4vw,2rem)]">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -53,13 +53,13 @@ export function VerticalDetailBanner({ vertical }: { vertical: Vertical }) {
             {vertical.roman} Vertical
           </motion.span>
 
-          <div className="overflow-hidden py-1">
+          <div className="py-1">
             <motion.h1
               id="vertical-detail-heading"
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.05, ease: EASE }}
-              className="text-center font-display text-[clamp(2rem,5.8vw,5rem)] leading-[0.98] tracking-[-0.03em] text-foreground uppercase"
+              className="text-center font-display text-[clamp(2rem,5.8vw,5rem)] leading-[1.08] tracking-[-0.03em] text-foreground uppercase"
             >
               <VariableWeightText
                 text={vertical.title}

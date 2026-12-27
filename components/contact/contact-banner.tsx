@@ -38,16 +38,16 @@ export function ContactBanner() {
 
       <div className="container mx-auto flex flex-col items-center justify-center px-[clamp(0.75rem,2vw,1.5rem)] pt-[clamp(6.5rem,11vw,9.5rem)] pb-[clamp(3.5rem,7vw,6.25rem)] text-center">
         <div className="flex flex-col items-center gap-[clamp(1.25rem,2.6vw,2.25rem)]">
-          <div className="overflow-hidden py-1">
+          <div className="py-1">
             <motion.h1
               id="contact-banner-heading"
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: EASE }}
-              className="font-display text-[clamp(2.6rem,7vw,5.75rem)] leading-[0.98] font-bold tracking-[-0.03em] text-foreground"
+              className="font-display text-[clamp(2.6rem,7vw,5.75rem)] leading-[1.08] font-bold tracking-[-0.03em] text-foreground"
             >
               Let&apos;s{" "}
-              <span className="font-serif text-[1.06em] leading-[0.95] font-normal italic text-primary">
+              <span className="font-serif text-[1.06em] leading-[1.04] font-normal italic text-primary">
                 collaborate.
               </span>
             </motion.h1>

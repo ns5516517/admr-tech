@@ -42,16 +42,36 @@ export function VariableWeightText({
   const rafRef = useRef<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  const { chars, fullText } = useMemo(() => {
+  const { chars, fullText, tokens } = useMemo(() => {
     const resolved = segments ?? (text ? [{ text }] : []);
+    const flatChars = resolved.flatMap((segment) =>
+      Array.from(segment.text).map((char) => ({
+        char,
+        className: segment.className,
+      }))
+    );
+
+    const grouped: {
+      isSpace: boolean;
+      items: { char: string; className?: string; index: number }[];
+    }[] = [];
+
+    flatChars.forEach((item, index) => {
+      const isSpace = item.char === " ";
+      const prev = grouped[grouped.length - 1];
+      if (isSpace) {
+        grouped.push({ isSpace: true, items: [{ ...item, index }] });
+      } else if (prev && !prev.isSpace) {
+        prev.items.push({ ...item, index });
+      } else {
+        grouped.push({ isSpace: false, items: [{ ...item, index }] });
+      }
+    });
+
     return {
       fullText: resolved.map((segment) => segment.text).join(""),
-      chars: resolved.flatMap((segment) =>
-        Array.from(segment.text).map((char) => ({
-          char,
-          className: segment.className,
-        }))
-      ),
+      chars: flatChars,
+      tokens: grouped,
     };
   }, [segments, text]);
 
@@ -156,23 +176,50 @@ export function VariableWeightText({
     >
       <span className="sr-only">{fullText}</span>
       <span aria-hidden="true" className="contents">
-        {chars.map(({ char, className: segmentClassName }, index) => (
-          <span
-            key={index}
-            ref={(el) => {
-              charRefs.current[index] = el;
-            }}
-            style={{ fontVariationSettings: `"wght" ${restWeight}` }}
-            className={cn(
-              "inline-block",
-              char === " " && "w-[0.22em]",
-              segmentClassName,
-              charClassName
-            )}
-          >
-            {char === " " ? "\u00A0" : char}
-          </span>
-        ))}
+        {tokens.map((token, tokenIndex) =>
+          token.isSpace ? (
+            token.items.map(({ index, className: segmentClassName }) => (
+              <span
+                key={index}
+                ref={(el) => {
+                  charRefs.current[index] = el;
+                }}
+                style={{ fontVariationSettings: `"wght" ${restWeight}` }}
+                className={cn(
+                  "inline-block w-[0.22em]",
+                  segmentClassName,
+                  charClassName
+                )}
+              >
+                {"\u00A0"}
+              </span>
+            ))
+          ) : (
+            <span
+              key={`w-${tokenIndex}`}
+              className="inline-block whitespace-nowrap"
+            >
+              {token.items.map(
+                ({ char, className: segmentClassName, index }) => (
+                  <span
+                    key={index}
+                    ref={(el) => {
+                      charRefs.current[index] = el;
+                    }}
+                    style={{ fontVariationSettings: `"wght" ${restWeight}` }}
+                    className={cn(
+                      "inline-block",
+                      segmentClassName,
+                      charClassName
+                    )}
+                  >
+                    {char}
+                  </span>
+                )
+              )}
+            </span>
+          )
+        )}
       </span>
     </span>
   );

@@ -56,7 +56,7 @@ const COMPANY_LINKS: { label: string; href: Route; sectionId?: string }[] = [
   { label: "Our work", href: "/#in-action", sectionId: "#in-action" },
   { label: "Clients", href: "/#clients", sectionId: "#clients" },
   { label: "Careers", href: "/#contact", sectionId: "#contact" },
-  { label: "Blog", href: "/#in-action", sectionId: "#in-action" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 

@@ -19,7 +19,8 @@ const NAV_LINKS: { num: string; label: string; href: Route; sectionId?: string }
   { num: "02", label: "Verticals", href: "/verticals" },
   { num: "03", label: "Our Work", href: "/#in-action", sectionId: "#in-action" },
   { num: "04", label: "Clients", href: "/#clients", sectionId: "#clients" },
-  { num: "05", label: "Contact", href: "/contact" },
+  { num: "05", label: "Blog", href: "/blog" },
+  { num: "06", label: "Contact", href: "/contact" },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -197,7 +198,7 @@ export function SiteHeader() {
         <div
           className={cn(
             "pointer-events-auto mx-auto w-full text-white transition-[max-width,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            scrolled ? "max-w-4xl px-0" : "container px-0"
+            scrolled ? "max-w-5xl px-0" : "container px-0"
           )}
         >
           <GlassSurface
@@ -226,7 +227,7 @@ export function SiteHeader() {
               "transition-[height,padding,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] *:data-glass-stage:transition-opacity *:data-glass-stage:duration-500 *:data-glass-stage:ease-[cubic-bezier(0.22,1,0.36,1)]",
               scrolled
                 ? "px-4 sm:px-5 data-[ink=dark]:text-[#14232A] data-[ink=light]:text-white *:data-glass-stage:opacity-100"
-                : "px-2.5 text-white! *:data-glass-stage:opacity-0"
+                : "px-2.5 min-[426px]:max-[1536px]:px-0 text-white! *:data-glass-stage:opacity-0"
             )}
           >
             {navInner}
