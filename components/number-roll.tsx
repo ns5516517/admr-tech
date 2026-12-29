@@ -32,14 +32,17 @@ export interface NumberRollProps extends Omit<React.HTMLAttributes<HTMLSpanEleme
   duration?: number;
   /** Always roll this way, e.g. "down" for a countdown's seconds, which wrap from 00 to 59. Defaults to the way the number moved. */
   direction?: "up" | "down";
+  /** Spin lower-place digits through full 0–9 revolutions (true odometer roll) when jumping across decades. Defaults to `true` when `from` is provided. */
+  countUp?: boolean;
 }
 
-type Column = { key: string; char: string; digit: number | null };
+type Column = { key: string; char: string; digit: number | null; place: number };
 
 const EASE = "cubic-bezier(0.16,1,0.3,1)";
-const SETS = 5; // the strip repeats 0–9 five times so a roll never runs out of digits
-const MIDDLE = 20;
-/** The strip as one text node, a digit a line: fifty lines, but one element to lay out instead of fifty. */
+const SETS = 8; // enough headroom so even 3 full extra 0–9 revolutions never run off the strip
+const MIDDLE = 30;
+const MAX_EXTRA_SPINS = 3;
+/** The strip as one text node, a digit a line: eighty lines, but one element to lay out instead of eighty. */
 const STRIP = Array.from({ length: SETS * 10 }, (_, i) => i % 10).join("\n");
 
 const reducedQuery = "(prefers-reduced-motion: reduce)";
@@ -67,23 +70,42 @@ function columns(text: string): Column[] {
   const out: Column[] = [];
   for (let i = chars.length - 1; i >= 0; i--) {
     const char = chars[i];
-    if (/\d/.test(char)) out.push({ key: `d${place++}`, char, digit: Number(char) });
-    else {
+    if (/\d/.test(char)) {
+      const p = place++;
+      out.push({ key: `d${p}`, char, digit: Number(char), place: p });
+    } else {
       // Symbols are keyed by how many of the same symbol sit to their right, so a comma that shifts is the same comma.
       const n = seen.get(char) ?? 0;
       seen.set(char, n + 1);
-      out.push({ key: `s${char}${n}`, char, digit: null });
+      out.push({ key: `s${char}${n}`, char, digit: null, place: -1 });
     }
   }
   return out.reverse();
 }
 
 // Memoised: a parent that re-renders with the same number doesn't rebuild the strips.
-const Digit = React.memo(function Digit({ digit, trend, duration, reduced, rollIn }: { digit: number; trend: number; duration: number; reduced: boolean; rollIn: boolean }) {
+const Digit = React.memo(function Digit({
+  digit,
+  trend,
+  extraSpins,
+  rollId,
+  duration,
+  reduced,
+  rollIn,
+}: {
+  digit: number;
+  trend: number;
+  extraSpins: number;
+  rollId: number;
+  duration: number;
+  reduced: boolean;
+  rollIn: boolean;
+}) {
   // Where the strip starts: a digit that arrives after the first paint rolls in from 0. The strip's position from then on
   // lives in a ref and goes straight to the element, so a roll never re-renders and React never undoes the rebase below.
   const [start] = React.useState(() => MIDDLE + (rollIn ? 0 : digit));
   const posRef = React.useRef(start);
+  const lastRollRef = React.useRef(rollId);
   const stripRef = React.useRef<HTMLSpanElement>(null);
 
   const place = React.useCallback(
@@ -99,17 +121,23 @@ const Digit = React.memo(function Digit({ digit, trend, duration, reduced, rollI
   React.useLayoutEffect(() => {
     const current = posRef.current;
     const showing = ((current % 10) + 10) % 10;
-    if (showing === digit) return;
+    const isNewRoll = rollId !== lastRollRef.current;
+    lastRollRef.current = rollId;
+    const spins = isNewRoll ? extraSpins : 0;
+
+    if (showing === digit && spins === 0) return;
     if (reduced) {
       posRef.current = MIDDLE + digit;
       place(posRef.current, false);
       return;
     }
-    const up = trend > 0 || (trend === 0 && digit > showing);
-    let target = up ? current + ((digit - showing + 10) % 10) : current - ((showing - digit + 10) % 10);
+    const up = trend > 0 || (trend === 0 && (digit > showing || spins > 0));
+    let target = up
+      ? current + ((digit - showing + 10) % 10) + spins * 10
+      : current - ((showing - digit + 10) % 10) - spins * 10;
     // Values arriving faster than a roll (a progress percent) never let it re-centre, so before it runs off the strip,
     // jump the strip back by whole sets mid-roll (it looks identical) and roll on from there.
-    if (target < 10 || target > SETS * 10 - 11) {
+    if (target < 0 || target > SETS * 10 - 1) {
       const shift = Math.round((target - MIDDLE) / 10) * 10;
       const strip = stripRef.current;
       if (strip?.offsetHeight) {
@@ -125,7 +153,7 @@ const Digit = React.memo(function Digit({ digit, trend, duration, reduced, rollI
     }
     posRef.current = target;
     place(target, true);
-  }, [digit, trend, reduced, place]);
+  }, [digit, trend, extraSpins, rollId, reduced, place]);
 
   // After a roll, quietly re-centre on the middle set so the next roll always has room.
   const settle = () => {
@@ -134,13 +162,13 @@ const Digit = React.memo(function Digit({ digit, trend, duration, reduced, rollI
   };
 
   return (
-    <span className="relative inline-block overflow-clip">
+    <span className="relative -mx-[0.06em] inline-block overflow-clip px-[0.06em]">
       <span className="invisible">{digit}</span>
       <span
         ref={stripRef}
         aria-hidden="true"
         onTransitionEnd={settle}
-        className="absolute inset-x-0 top-0 block whitespace-pre text-center"
+        className="absolute inset-x-0 top-0 block whitespace-pre text-center will-change-transform"
         style={{ transform: `translateY(${(-start * 100) / (SETS * 10)}%)` }}
       >
         {STRIP}
@@ -161,11 +189,19 @@ function Place({ enter, children }: { enter: boolean; children: React.ReactNode 
 
 const NOTHING_NEW: ReadonlySet<string> = new Set();
 
-export function NumberRoll({ value, format, locales, prefix = "", suffix = "", from, duration = 900, direction, className = "", ...props }: NumberRollProps) {
+function extraSpinsForPlace(fromVal: number, toVal: number, place: number): number {
+  if (place < 0 || !Number.isFinite(fromVal) || !Number.isFinite(toVal)) return 0;
+  const pow = Math.pow(10, place);
+  const delta = Math.abs(Math.floor(Math.abs(toVal) / pow) - Math.floor(Math.abs(fromVal) / pow));
+  return Math.min(MAX_EXTRA_SPINS, Math.floor(delta / 10));
+}
+
+export function NumberRoll({ value, format, locales, prefix = "", suffix = "", from, duration = 900, direction, countUp, className = "", ...props }: NumberRollProps) {
   const reduced = useReducedMotion();
+  const useOdometer = countUp ?? from !== undefined;
   const [shown, setShown] = React.useState(from ?? value);
 
-  // Roll from `from` to the real value once on screen (a frame later, so the start is painted).
+  // One single state update one frame after mount/change: the entire multi-revolution roll runs natively on the GPU compositor.
   React.useEffect(() => {
     const frame = requestAnimationFrame(() => setShown(value));
     return () => cancelAnimationFrame(frame);
@@ -182,7 +218,18 @@ export function NumberRoll({ value, format, locales, prefix = "", suffix = "", f
   // What changed since the last number: places that are new (they slide open and roll in from 0), places that are gone
   // (they fold away) and which way it moved. Worked out while rendering, from the last columns kept in state.
   // A change of locale (the visitor's taking over after hydration) isn't a change of number, so it swaps in place.
-  const [last, setLast] = React.useState({ text, cols, shown, localeKey, snap: false, moved: 0, entering: NOTHING_NEW, leaving: [] as Column[] });
+  const [last, setLast] = React.useState({
+    text,
+    cols,
+    shown,
+    prevShown: shown,
+    rollId: 0,
+    localeKey,
+    snap: false,
+    moved: 0,
+    entering: NOTHING_NEW,
+    leaving: [] as Column[],
+  });
   let view = last;
   // Object.is, because NaN is never equal to itself and would count as a change on every render.
   if (last.text !== text || !Object.is(last.shown, shown) || last.localeKey !== localeKey) {
@@ -193,6 +240,8 @@ export function NumberRoll({ value, format, locales, prefix = "", suffix = "", f
       text,
       cols,
       shown,
+      prevShown: last.shown,
+      rollId: snap ? last.rollId : last.rollId + 1,
       localeKey,
       snap,
       moved: Math.sign(shown - last.shown) || 0,
@@ -214,7 +263,7 @@ export function NumberRoll({ value, format, locales, prefix = "", suffix = "", f
   return (
     <span className={`inline-flex tabular-nums ${className}`} {...props}>
       <span className="sr-only">{write(value)}</span>
-      <span aria-hidden="true" className="inline-flex items-baseline whitespace-pre">
+      <span aria-hidden="true" className="-my-[0.1em] inline-flex items-baseline leading-[1.2] whitespace-pre">
         {view.leaving.map((c) => (
           <span key={`out-${c.key}`} className="inline-block [clip-path:inset(0)] animate-[ui-col-out_400ms_cubic-bezier(0.16,1,0.3,1)_forwards]">
             {c.char}
@@ -224,7 +273,19 @@ export function NumberRoll({ value, format, locales, prefix = "", suffix = "", f
           const isNew = view.entering.has(c.key);
           return (
             <Place key={c.key} enter={isNew && !still}>
-              {c.digit === null ? c.char : <Digit digit={c.digit} trend={trend} duration={duration} reduced={still} rollIn={isNew} />}
+              {c.digit === null ? (
+                c.char
+              ) : (
+                <Digit
+                  digit={c.digit}
+                  trend={trend}
+                  extraSpins={useOdometer && !still ? extraSpinsForPlace(view.prevShown, view.shown, c.place) : 0}
+                  rollId={view.rollId}
+                  duration={duration}
+                  reduced={still}
+                  rollIn={isNew}
+                />
+              )}
             </Place>
           );
         })}

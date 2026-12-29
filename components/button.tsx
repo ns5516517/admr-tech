@@ -334,4 +334,17 @@ export function Button({
   );
 }
 
+export function buttonVariants({
+  variant = "primary",
+  size = "md",
+  className = "",
+}: {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+} = {}) {
+  const cfg = sizeConfigs[size];
+  return `relative inline-flex items-center justify-center font-medium select-none whitespace-nowrap cursor-pointer rounded-full ${variant === "link" ? "transition-colors" : INTERACTION_PRESS} ${FOCUS} ${variantStyles[variant]} ${cfg.height} ${cfg.padding} ${cfg.fontSize} ${className}`;
+}
+
 export default Button;

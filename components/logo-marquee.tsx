@@ -39,7 +39,7 @@ const subscribeReduced = (onChange: () => void) => {
 const useReducedMotion = () =>
   React.useSyncExternalStore(subscribeReduced, () => window.matchMedia(reducedQuery).matches, () => false);
 
-export function LogoMarquee({ logos, speed = 36, gap = 56, direction = "left", pauseOnHover = true, className = "", ...props }: LogoMarqueeProps) {
+export function LogoMarquee({ logos, speed = 100, gap = 56, direction = "left", pauseOnHover = true, className = "", ...props }: LogoMarqueeProps) {
   const reduced = useReducedMotion();
   const trackRef = React.useRef<HTMLDivElement>(null);
   const halfRef = React.useRef<HTMLUListElement>(null);
