@@ -76,9 +76,14 @@ export function VerticalsMetricsSection() {
               <NumberRoll
                 value={inView ? metric.value : 0}
                 from={0}
+                format={{
+                  minimumIntegerDigits: String(
+                    Math.abs(Math.trunc(metric.value)),
+                  ).length,
+                }}
                 suffix={metric.suffix}
-                duration={1100}
-                className="font-display text-[clamp(2.1rem,4vw,3.5rem)] leading-none font-bold tracking-[-0.035em] text-foreground"
+                duration={1500}
+                className="font-display text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.15] font-bold tracking-[-0.035em] text-foreground"
               />
               <p className="mt-2.5 max-w-[18ch] text-[clamp(0.78rem,0.92vw,0.86rem)] leading-snug text-muted-foreground">
                 {metric.label}

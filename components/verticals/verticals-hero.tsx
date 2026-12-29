@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import {
   motion,
@@ -13,7 +13,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useLenis } from "lenis/react";
-import { Button } from "@/components/button";
+import { buttonVariants } from "@/components/button";
 import { FourPointStarIcon } from "@/components/social-icons";
 import { VERTICALS, type Vertical } from "@/lib/verticals";
 import { cn } from "@/lib/utils";
@@ -112,7 +112,6 @@ function FannedCard({
 }
 
 export function VerticalsHero() {
-  const router = useRouter();
   const lenis = useLenis();
   const sectionRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion() ?? false;
@@ -206,15 +205,17 @@ export function VerticalsHero() {
             transition={{ duration: 0.5, delay: 0.22, ease: EASE }}
             className="mt-[clamp(1.5rem,2.8vw,2.25rem)] flex flex-wrap items-center justify-center gap-3"
           >
-            <Button
-              variant="primary"
-              size="lg"
-              className="h-11 px-6 text-[13px] font-semibold"
-              trailingIcon={<ArrowRight className="size-4" />}
-              onClick={() => router.push("/contact")}
+            <Link
+              href="/contact"
+              className={buttonVariants({
+                variant: "primary",
+                size: "lg",
+                className: "h-11 gap-2 px-6 text-[13px] font-semibold",
+              })}
             >
               Start a project
-            </Button>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
             <button
               type="button"
               onClick={handleExplore}

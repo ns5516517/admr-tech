@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { PixelReveal } from "@/components/pixel-reveal";
+import { Reveal } from "@/components/pixel-reveal";
 import type { Vertical } from "@/lib/verticals";
 
 export function VerticalDetailBody({ vertical }: { vertical: Vertical }) {
@@ -10,7 +10,7 @@ export function VerticalDetailBody({ vertical }: { vertical: Vertical }) {
     >
       <div className="container mx-auto px-[clamp(0.75rem,2vw,1.5rem)]">
         <div className="flex w-full flex-col gap-[clamp(2.25rem,4.5vw,3.75rem)]">
-          <PixelReveal
+          <Reveal
             maskClassName="bg-background"
             cellSize={56}
             className="relative h-[clamp(13rem,30vw,26rem)] w-full overflow-hidden rounded-[clamp(1rem,2vw,1.5rem)] bg-card"
@@ -22,14 +22,14 @@ export function VerticalDetailBody({ vertical }: { vertical: Vertical }) {
               sizes="100vw"
               className="object-cover object-center"
             />
-          </PixelReveal>
+          </Reveal>
           {/* Backend HTML is static local content here; sanitize server-side when wired to a CMS. */}
           <article
             className="typeset typeset-vertical max-w-none"
             dangerouslySetInnerHTML={{ __html: vertical.contentHtml }}
           />
 
-          <PixelReveal
+          <Reveal
             maskClassName="bg-background"
             cellSize={56}
             className="relative h-[clamp(13rem,30vw,26rem)] w-full overflow-hidden rounded-[clamp(1rem,2vw,1.5rem)] bg-card"
@@ -41,7 +41,7 @@ export function VerticalDetailBody({ vertical }: { vertical: Vertical }) {
               sizes="100vw"
               className="object-cover object-center"
             />
-          </PixelReveal>
+          </Reveal>
         </div>
       </div>
     </section>

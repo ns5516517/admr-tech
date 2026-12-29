@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
   motion,
@@ -10,8 +10,8 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { Button } from "@/components/button";
-import { PixelReveal, type PixelCorner } from "@/components/pixel-reveal";
+import { buttonVariants } from "@/components/button";
+import { Reveal, type PixelCorner } from "@/components/pixel-reveal";
 import { FourPointStarIcon } from "@/components/social-icons";
 
 type ProcessStep = {
@@ -93,7 +93,6 @@ function StackedProcessCard({
   total: number;
   progress: MotionValue<number>;
 }) {
-  const router = useRouter();
   const start = total > 1 ? index / (total - 1) : 0;
   const targetScale = 1 - (total - 1 - index) * 0.022;
   const scale = useTransform(progress, [start * 0.85, 1], [1, targetScale]);
@@ -110,7 +109,11 @@ function StackedProcessCard({
         style={{ scale }}
         className="origin-top will-change-transform"
       >
-        <div className="group rounded-3xl border border-border/50 bg-card p-[clamp(1.25rem,2.6vw,2.25rem)] text-card-foreground shadow-[0_14px_40px_-20px_color-mix(in_oklch,var(--foreground)_16%,transparent)] transition-[border-color] duration-300 hover:border-primary/35">
+        <Reveal
+          duration={560}
+          amount={0.2}
+          className="group rounded-3xl border border-border/50 bg-card p-[clamp(1.25rem,2.6vw,2.25rem)] text-card-foreground shadow-[0_14px_40px_-20px_color-mix(in_oklch,var(--foreground)_16%,transparent)] transition-[border-color] duration-300 hover:border-primary/35"
+        >
           <div className="grid grid-cols-1 items-center gap-[clamp(1.5rem,3vw,2.75rem)] lg:grid-cols-12">
             {/* Left content column */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-5 lg:col-span-6">
@@ -149,44 +152,35 @@ function StackedProcessCard({
                 </ul>
 
                 <div className="pt-1">
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    className="h-11 px-6 text-[13px] font-semibold"
-                    trailingIcon={<ArrowUpRight className="size-4" />}
-                    onClick={() => router.push("/contact")}
+                  <Link
+                    href="/contact"
+                    className={buttonVariants({
+                      variant: "primary",
+                      size: "lg",
+                      className: "h-11 gap-2 px-6 text-[13px] font-semibold",
+                    })}
                   >
                     Contact us today
-                  </Button>
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </div>
 
-            {/* Right editorial image with PixelReveal */}
+            {/* Right editorial image */}
             <div className="lg:col-span-6">
-              <PixelReveal
-                cellSize={56}
-                corner={step.corner}
-                waveOrigin={step.waveOrigin}
-                maskClassName="bg-card"
-                duration={560}
-                stagger={480}
-                amount={0.35}
-                className="rounded-2xl border border-border/50 bg-secondary"
-              >
-                <div className="relative aspect-16/10 w-full overflow-hidden">
-                  <Image
-                    src={step.image}
-                    alt={step.alt}
-                    fill
-                    sizes="(min-width: 1024px) 44vw, 100vw"
-                    className="object-cover object-center transition-[filter,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[scale,filter] group-hover:scale-[1.04]"
-                  />
-                </div>
-              </PixelReveal>
+              <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl border border-border/50 bg-secondary">
+                <Image
+                  src={step.image}
+                  alt={step.alt}
+                  fill
+                  sizes="(min-width: 1024px) 44vw, 100vw"
+                  className="object-cover object-center transition-[filter,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[scale,filter] group-hover:scale-[1.04]"
+                />
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </motion.div>
     </article>
   );

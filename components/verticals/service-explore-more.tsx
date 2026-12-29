@@ -11,44 +11,26 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { PixelReveal, type PixelCorner } from "@/components/pixel-reveal";
+import { Reveal } from "@/components/pixel-reveal";
 import type { Vertical } from "@/lib/verticals";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const CORNERS: { corner: PixelCorner; waveOrigin: PixelCorner }[] = [
-  { corner: "bottom-right", waveOrigin: "top-left" },
-  { corner: "bottom-left", waveOrigin: "top-right" },
-  { corner: "top-right", waveOrigin: "bottom-left" },
-  { corner: "top-left", waveOrigin: "bottom-right" },
-];
-
-function ExploreCard({ item, idx }: { item: Vertical; idx: number }) {
+function ExploreCard({ item }: { item: Vertical }) {
   return (
     <Link
       href={`/verticals/${item.slug}` as Route}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-card transition-[border-color,box-shadow] duration-300 hover:border-primary/45 hover:shadow-[0_14px_32px_-22px_color-mix(in_oklch,var(--foreground)_22%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
     >
-      <PixelReveal
-        cellSize={40}
-        corner={CORNERS[idx % CORNERS.length].corner}
-        waveOrigin={CORNERS[idx % CORNERS.length].waveOrigin}
-        maskClassName="bg-card"
-        duration={480}
-        stagger={360}
-        amount={0.25}
-        className="bg-secondary"
-      >
-        <div className="relative aspect-4/3 w-full overflow-hidden">
-          <Image
-            src={item.image}
-            alt={item.title}
-            fill
-            sizes="(min-width: 1024px) 20vw, (min-width: 640px) 48vw, 100vw"
-            className="object-cover object-center transition-[filter,scale] duration-500 group-hover:scale-[1.06]"
-          />
-        </div>
-      </PixelReveal>
+      <div className="relative aspect-4/3 w-full overflow-hidden bg-secondary">
+        <Image
+          src={item.image}
+          alt={item.title}
+          fill
+          sizes="(min-width: 1024px) 20vw, (min-width: 640px) 48vw, 100vw"
+          className="object-cover object-center transition-[filter,scale] duration-500 group-hover:scale-[1.06]"
+        />
+      </div>
 
       <div className="flex flex-1 flex-col justify-between gap-3 p-4">
         <div className="flex items-start justify-between gap-2">
@@ -95,7 +77,9 @@ function MobileStackedExploreCard({
         style={{ scale }}
         className="origin-top will-change-transform"
       >
-        <ExploreCard item={item} idx={index} />
+        <Reveal duration={480} delay={index * 40} amount={0.2}>
+          <ExploreCard item={item} />
+        </Reveal>
       </motion.div>
     </div>
   );
@@ -162,7 +146,7 @@ export function ServiceExploreMore({ others }: { others: Vertical[] }) {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.05, ease: EASE }}
             >
-              <ExploreCard item={item} idx={idx} />
+              <ExploreCard item={item} />
             </motion.div>
           ))}
         </div>
