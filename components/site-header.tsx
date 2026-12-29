@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Route } from "next";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { motion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { Button } from "@/components/button";
+import { buttonVariants } from "@/components/button";
 import GlassSurface from "@/components/glass-surface";
 import { Sheet } from "@/components/sheet";
 import { SiteLogo } from "@/components/site-logo";
@@ -40,7 +40,6 @@ const useIsMobileGlass = () =>
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const router = useRouter();
   const isMobileGlass = useIsMobileGlass();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -89,10 +88,6 @@ export function SiteHeader() {
 
   const handleScrollTo = (sectionId: string) => {
     setMobileOpen(false);
-    if (pathname !== "/") {
-      router.push(sectionId === "#hero" ? "/" : (`/${sectionId}` as Route));
-      return;
-    }
     requestAnimationFrame(() => {
       const target = document.querySelector(sectionId);
       if (target instanceof HTMLElement) {
@@ -160,18 +155,18 @@ export function SiteHeader() {
       </nav>
 
       <div className="hidden shrink-0 md:flex">
-        <Button
-          variant="primary"
-          size="md"
-          className="h-9 px-5 text-[12.5px] font-semibold"
-          trailingIcon={<ArrowRight className="size-3.5" />}
-          onClick={() => {
-            setMobileOpen(false);
-            router.push("/contact");
-          }}
+        <Link
+          href="/contact"
+          onClick={() => setMobileOpen(false)}
+          className={buttonVariants({
+            variant: "primary",
+            size: "md",
+            className: "h-9 gap-1.5 px-5 text-[12.5px] font-semibold",
+          })}
         >
           Let&apos;s Talk
-        </Button>
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </Link>
       </div>
 
       {/* Invisible spacer matching the detached z-50 mobile open/close button */}
@@ -315,18 +310,18 @@ export function SiteHeader() {
                   support@admrtechnologies.com
                 </a>
               </div>
-              <Button
-                variant="primary"
-                size="lg"
-                className="h-12 w-full text-[13.5px] font-semibold"
-                trailingIcon={<ArrowRight className="size-4" />}
-                onClick={() => {
-                  close();
-                  router.push("/contact");
-                }}
+              <Link
+                href="/contact"
+                onClick={close}
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "lg",
+                  className: "h-12 w-full gap-2 text-[13.5px] font-semibold",
+                })}
               >
                 Let&apos;s Talk
-              </Button>
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </div>
           )}
         >

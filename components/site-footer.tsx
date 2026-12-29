@@ -2,10 +2,10 @@
 
 import type { Route } from "next";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUp, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { useLenis } from "lenis/react";
-import { Button } from "@/components/button";
+import { buttonVariants } from "@/components/button";
 import { SiteLogo } from "@/components/site-logo";
 import {
   FacebookIcon,
@@ -71,14 +71,9 @@ const SOCIALS = [
 
 export function SiteFooter() {
   const pathname = usePathname();
-  const router = useRouter();
   const lenis = useLenis();
 
   const scrollToSection = (sectionId: string) => {
-    if (pathname !== "/") {
-      router.push(`/${sectionId}` as Route);
-      return;
-    }
     const target = document.querySelector(sectionId);
     if (target instanceof HTMLElement) {
       if (lenis) {
@@ -181,15 +176,17 @@ export function SiteFooter() {
               </Link>
             </div>
             <div className="hidden pt-1.5 lg:block">
-              <Button
-                variant="primary"
-                size="md"
-                className="h-9 px-5 text-[12px] font-semibold"
-                trailingIcon={<ArrowRight className="size-3.5" />}
-                onClick={() => router.push("/contact")}
+              <Link
+                href="/contact"
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "md",
+                  className: "h-9 gap-1.5 px-5 text-[12px] font-semibold",
+                })}
               >
                 Start a project
-              </Button>
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
@@ -284,15 +281,17 @@ export function SiteFooter() {
 
         {/* Full-width mobile/tablet CTA button */}
         <div className="pb-7 lg:hidden">
-          <Button
-            variant="primary"
-            size="lg"
-            className="h-12 w-full text-sm font-semibold"
-            trailingIcon={<ArrowRight className="size-4" />}
-            onClick={() => router.push("/contact")}
+          <Link
+            href="/contact"
+            className={buttonVariants({
+              variant: "primary",
+              size: "lg",
+              className: "h-12 w-full gap-2 text-sm font-semibold",
+            })}
           >
             Start a project
-          </Button>
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
 
         <Separator className="bg-border/70" />
