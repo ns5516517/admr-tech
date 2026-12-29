@@ -4,11 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, FileText, Mail } from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { useLenis } from "lenis/react";
-import { Button } from "@/components/button";
+import { buttonVariants } from "@/components/button";
 import { FourPointStarIcon } from "@/components/social-icons";
 import type { LegalDocument } from "@/lib/legal";
 import { cn } from "@/lib/utils";
@@ -24,7 +23,6 @@ export function LegalPageView({
 }) {
   const articleRef = useRef<HTMLDivElement>(null);
   const pillNavRef = useRef<HTMLElement>(null);
-  const router = useRouter();
   const lenis = useLenis();
   const [activeId, setActiveId] = useState(doc.sections[0]?.id ?? "");
 
@@ -406,15 +404,17 @@ export function LegalPageView({
                     {sibling.label}
                     <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </Link>
-                  <Button
-                    variant="primary"
-                    size="md"
-                    className="h-10 px-5 text-[12.5px] font-semibold"
-                    trailingIcon={<ArrowRight className="size-3.5" />}
-                    onClick={() => router.push("/contact")}
+                  <Link
+                    href="/contact"
+                    className={buttonVariants({
+                      variant: "primary",
+                      size: "md",
+                      className: "h-10 gap-1.5 px-5 text-[12.5px] font-semibold",
+                    })}
                   >
                     Contact us
-                  </Button>
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
               </motion.div>
             </div>

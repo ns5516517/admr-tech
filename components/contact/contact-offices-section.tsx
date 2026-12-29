@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { motion } from "motion/react";
-import { PixelReveal, type PixelCorner } from "@/components/pixel-reveal";
 import { FourPointStarIcon } from "@/components/social-icons";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -20,8 +19,6 @@ type Office = {
   mapsHref: string;
   image: string;
   alt: string;
-  corner: PixelCorner;
-  waveOrigin: PixelCorner;
 };
 
 const OFFICES: Office[] = [
@@ -42,8 +39,6 @@ const OFFICES: Office[] = [
       "https://www.google.com/maps/search/?api=1&query=Anthurium+Tower+A+Sector+73+Noida+201307",
     image: "/images/who-we-are-office.jpg",
     alt: "ADMR Technologies Corporate Office workspace overlooking the city",
-    corner: "bottom-right",
-    waveOrigin: "top-left",
   },
   {
     id: "ghaziabad",
@@ -62,8 +57,6 @@ const OFFICES: Office[] = [
       "https://www.google.com/maps/search/?api=1&query=Gaur+Siddhartham+Siddharth+Vihar+Ghaziabad+201009",
     image: "/images/sector-real-estate.jpg",
     alt: "Contemporary high-rise skyline representing ADMR Technologies Registered Office in Ghaziabad",
-    corner: "bottom-left",
-    waveOrigin: "top-right",
   },
 ];
 
@@ -132,26 +125,16 @@ export function ContactOfficesSection() {
                 }}
                 className="group grid grid-cols-1 gap-[clamp(1.25rem,2.6vw,2.25rem)] py-[clamp(1.5rem,3vw,2.5rem)] first:pt-0 last:pb-0 sm:grid-cols-12 sm:items-center"
               >
-                {/* Office photo with PixelReveal */}
-                <PixelReveal
-                  cellSize={52}
-                  corner={office.corner}
-                  waveOrigin={office.waveOrigin}
-                  duration={540}
-                  stagger={460}
-                  amount={0.35}
-                  className="rounded-2xl border border-border/50 bg-secondary sm:col-span-5"
-                >
-                  <div className="relative aspect-16/10 w-full overflow-hidden">
-                    <Image
-                      src={office.image}
-                      alt={office.alt}
-                      fill
-                      sizes="(min-width: 1024px) 28vw, (min-width: 640px) 42vw, 100vw"
-                      className="object-cover object-center transition-[filter,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[scale,filter] group-hover:scale-[1.045]"
-                    />
-                  </div>
-                </PixelReveal>
+                {/* Office photo */}
+                <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl border border-border/50 bg-secondary sm:col-span-5">
+                  <Image
+                    src={office.image}
+                    alt={office.alt}
+                    fill
+                    sizes="(min-width: 1024px) 28vw, (min-width: 640px) 42vw, 100vw"
+                    className="object-cover object-center transition-[filter,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[scale,filter] group-hover:scale-[1.045]"
+                  />
+                </div>
 
                 {/* Office details */}
                 <div className="flex min-w-0 flex-col justify-between gap-5 sm:col-span-7 sm:border-l sm:border-border/50 sm:pl-[clamp(1.25rem,2.6vw,2.25rem)]">

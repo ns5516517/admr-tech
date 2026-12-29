@@ -2,10 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { Button } from "@/components/button";
 import { FourPointStarIcon } from "@/components/social-icons";
 import {
   VariableWeightText,
@@ -33,7 +30,6 @@ const RIB_PATHS = Array.from({ length: 18 }, (_, i) => {
 });
 
 export function AboutHero() {
-  const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -141,15 +137,13 @@ export function AboutHero() {
                 rupee work harder, and build identities people remember.
               </p>
 
-              <Button
-                variant="primary"
-                size="lg"
-                className="h-11 px-6 text-[13px] font-semibold"
-                trailingIcon={<ArrowUpRight className="size-4" />}
-                onClick={() => router.push("/contact")}
+              <Link
+                href="/contact"
+                className={buttonVariants({ variant: "primary", size: "lg", className: "h-11 gap-2 px-6 text-[13px] font-semibold" })}
               >
                 Contact us today
-              </Button>
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
             </motion.div> */}
           </div>
         </div>
@@ -187,7 +181,7 @@ export function AboutHero() {
             >
               <VariableWeightText
                 segments={MONUMENT_SEGMENTS}
-                className="font-display text-[clamp(2.8rem,11.6vw,11.2rem)] leading-[0.88] tracking-[-0.045em] whitespace-nowrap text-foreground uppercase"
+                className="font-display text-[clamp(2.8rem,11.6vw,11.2rem)] leading-[0.88] tracking-[-0.045em] whitespace-nowrap text-foreground uppercase min-[768px]:max-[1537px]:text-[clamp(1.68rem,6.96vw,6.72rem)] min-[1537px]:text-[clamp(2.24rem,9.28vw,8.96rem)]"
               />
             </motion.p>
           </div>

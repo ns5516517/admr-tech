@@ -10,7 +10,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useLenis } from "lenis/react";
-import { PixelReveal, type PixelCorner } from "@/components/pixel-reveal";
+import { Reveal, type PixelCorner } from "@/components/pixel-reveal";
 import { FourPointStarIcon, LinkedinIcon } from "@/components/social-icons";
 import { cn } from "@/lib/utils";
 
@@ -118,15 +118,15 @@ function StackingTeamCard({
         style={{ scale }}
         className="origin-top will-change-transform"
       >
-        <PixelReveal
+        <Reveal
           cellSize={58}
           corner={member.corner}
           waveOrigin={member.waveOrigin}
           duration={580}
           stagger={500}
-          amount={0.3}
+          amount={0.2}
           className={cn(
-            "group rounded-3xl border bg-card text-card-foreground shadow-[0_14px_40px_-18px_color-mix(in_oklch,var(--foreground)_16%,transparent)] transition-[border-color] duration-300",
+            "group overflow-hidden rounded-3xl border bg-card text-card-foreground shadow-[0_14px_40px_-18px_color-mix(in_oklch,var(--foreground)_16%,transparent)] transition-[border-color] duration-300",
             isActive
               ? "border-primary/35"
               : "border-border/50 hover:border-primary/35"
@@ -218,7 +218,7 @@ function StackingTeamCard({
               />
             </div>
           </div>
-        </PixelReveal>
+        </Reveal>
       </motion.div>
     </article>
   );

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Quote } from "lucide-react";
-import { PixelReveal } from "@/components/pixel-reveal";
+import { Reveal } from "@/components/pixel-reveal";
 import { FourPointStarIcon } from "@/components/social-icons";
 
 const VERTICAL_BARS = [
@@ -41,12 +41,12 @@ export function AboutBentoGrid() {
         <div className="grid gap-[clamp(0.9rem,1.6vw,1.25rem)] lg:grid-cols-12">
           {/* Left column: tall editorial image + compact ecosystem bar */}
           <div className="flex flex-col gap-[clamp(0.9rem,1.6vw,1.25rem)] lg:col-span-5">
-            <PixelReveal
+            <Reveal
               cellSize={64}
               corner="bottom-right"
               waveOrigin="top-left"
               delay={0}
-              className="group flex-1 rounded-3xl border border-border/50 bg-secondary"
+              className="group flex-1 overflow-hidden rounded-3xl border border-border/50 bg-secondary"
             >
               <div className="relative aspect-4/3 h-full w-full lg:aspect-auto lg:min-h-104">
                 <Image
@@ -74,14 +74,14 @@ export function AboutBentoGrid() {
                   </div>
                 </div>
               </div>
-            </PixelReveal>
+            </Reveal>
 
-            <PixelReveal
+            <Reveal
               cellSize={44}
               corner="bottom-left"
               waveOrigin="top-right"
               delay={120}
-              className="rounded-3xl border border-border/50 bg-card text-card-foreground"
+              className="overflow-hidden rounded-3xl border border-border/50 bg-card text-card-foreground"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 px-[clamp(1.15rem,2vw,1.5rem)] py-[clamp(1rem,1.6vw,1.25rem)]">
                 <div className="flex items-center gap-3">
@@ -106,19 +106,19 @@ export function AboutBentoGrid() {
                   <ArrowRight className="size-3.5" aria-hidden="true" />
                 </Link>
               </div>
-            </PixelReveal>
+            </Reveal>
           </div>
 
           {/* Right column: 2×2 asymmetric cards */}
           <div className="flex flex-col gap-[clamp(0.9rem,1.6vw,1.25rem)] lg:col-span-7">
             {/* Top row: Vision statement + dark highlights card */}
             <div className="grid gap-[clamp(0.9rem,1.6vw,1.25rem)] sm:grid-cols-12">
-              <PixelReveal
+              <Reveal
                 cellSize={58}
                 corner="top-right"
                 waveOrigin="bottom-left"
                 delay={80}
-                className="rounded-3xl border border-border/50 bg-card text-card-foreground sm:col-span-7"
+                className="overflow-hidden rounded-3xl border border-border/50 bg-card text-card-foreground sm:col-span-7"
               >
                 <div className="flex h-full flex-col justify-between gap-8 p-[clamp(1.35rem,2.6vw,2rem)]">
                   <Quote
@@ -142,14 +142,14 @@ export function AboutBentoGrid() {
                     </span>
                   </div>
                 </div>
-              </PixelReveal>
+              </Reveal>
 
-              <PixelReveal
+              <Reveal
                 cellSize={52}
                 corner="bottom-right"
                 waveOrigin="top-left"
                 delay={150}
-                className="rounded-3xl border border-border/50 sm:col-span-5"
+                className="overflow-hidden rounded-3xl border border-border/50 sm:col-span-5"
               >
                 <div className="dark flex h-full flex-col justify-between gap-6 bg-background p-[clamp(1.35rem,2.4vw,1.85rem)] text-foreground">
                   <div className="space-y-1">
@@ -186,17 +186,17 @@ export function AboutBentoGrid() {
                     Real Estate, Education, Hospitality &amp; Automobile.
                   </p>
                 </div>
-              </PixelReveal>
+              </Reveal>
             </div>
 
             {/* Bottom row: Orange 6-vertical bar visual + 360 media image */}
             <div className="grid flex-1 gap-[clamp(0.9rem,1.6vw,1.25rem)] sm:grid-cols-12">
-              <PixelReveal
+              <Reveal
                 cellSize={54}
                 corner="top-left"
                 waveOrigin="bottom-right"
                 delay={180}
-                className="rounded-3xl bg-primary text-primary-foreground sm:col-span-6"
+                className="overflow-hidden rounded-3xl bg-primary text-primary-foreground sm:col-span-6"
               >
                 <div className="flex h-full min-h-60 flex-col justify-between gap-5 p-[clamp(1.35rem,2.4vw,1.85rem)]">
                   <div className="flex items-start justify-between gap-3">
@@ -238,14 +238,14 @@ export function AboutBentoGrid() {
                     ))}
                   </div>
                 </div>
-              </PixelReveal>
+              </Reveal>
 
-              <PixelReveal
+              <Reveal
                 cellSize={54}
                 corner="bottom-left"
                 waveOrigin="top-right"
                 delay={220}
-                className="group rounded-3xl border border-border/50 bg-secondary sm:col-span-6"
+                className="group overflow-hidden rounded-3xl border border-border/50 bg-secondary sm:col-span-6"
               >
                 <div className="relative h-full min-h-60 w-full">
                   <Image
@@ -266,7 +266,7 @@ export function AboutBentoGrid() {
                     </span>
                   </p>
                 </div>
-              </PixelReveal>
+              </Reveal>
             </div>
           </div>
         </div>
