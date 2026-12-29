@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import type { Route } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   motion,
@@ -10,13 +12,14 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useLenis } from "lenis/react";
-import { Button } from "@/components/button";
+import { Button, buttonVariants } from "@/components/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 type VerticalItem = {
+  slug: string;
   roman: string;
   title: string;
   description: string;
@@ -27,6 +30,7 @@ type VerticalItem = {
 
 const VERTICALS: VerticalItem[] = [
   {
+    slug: "digital-marketing",
     roman: "(I)",
     title: "Digital Marketing",
     description:
@@ -46,6 +50,7 @@ const VERTICALS: VerticalItem[] = [
     tags: ["Performance", "Lead Gen", "Retargeting"],
   },
   {
+    slug: "brand-strategy-creatives",
     roman: "(II)",
     title: "Brand Strategy & Creatives",
     description:
@@ -62,6 +67,7 @@ const VERTICALS: VerticalItem[] = [
     tags: ["Positioning", "Design", "Films"],
   },
   {
+    slug: "media-planning-buying",
     roman: "(III)",
     title: "Media Planning & Buying",
     description:
@@ -79,6 +85,7 @@ const VERTICALS: VerticalItem[] = [
     tags: ["TV & Print", "OOH", "Cinema"],
   },
   {
+    slug: "public-relations",
     roman: "(IV)",
     title: "Public Relations",
     description:
@@ -95,6 +102,7 @@ const VERTICALS: VerticalItem[] = [
     tags: ["Media Coverage", "Corporate PR", "ORM"],
   },
   {
+    slug: "celebrity-influencer",
     roman: "(V)",
     title: "Celebrity & Influencer",
     description:
@@ -111,6 +119,7 @@ const VERTICALS: VerticalItem[] = [
     tags: ["Creators", "Endorsements", "Content"],
   },
   {
+    slug: "event-management",
     roman: "(VI)",
     title: "Event Management",
     description:
@@ -128,13 +137,7 @@ const VERTICALS: VerticalItem[] = [
   },
 ];
 
-function VerticalCard({
-  vertical,
-  onLearnMore,
-}: {
-  vertical: VerticalItem;
-  onLearnMore: () => void;
-}) {
+function VerticalCard({ vertical }: { vertical: VerticalItem }) {
   return (
     <Card className="group flex h-full flex-col gap-0 overflow-hidden rounded-[22px] border border-border/70 bg-card py-0 shadow-none ring-0 transition-colors duration-300 hover:border-primary/40 sm:rounded-3xl">
       {/* Flush media header: normal image at rest, chips fade in on card hover */}
@@ -167,14 +170,13 @@ function VerticalCard({
             <span className="font-display text-[12px] font-semibold text-primary">
               {vertical.roman}
             </span>
-            <button
-              type="button"
-              onClick={onLearnMore}
+            <Link
+              href={`/verticals/${vertical.slug}` as Route}
               aria-label={`Learn more about ${vertical.title}`}
-              className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border/70 bg-transparent text-foreground transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-border/70 bg-transparent text-foreground transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
-              <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
+              <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </Link>
           </div>
 
           <h3 className="font-display text-[19px] leading-snug font-semibold tracking-tight text-foreground sm:text-[21px]">
@@ -201,18 +203,68 @@ function VerticalCard({
   );
 }
 
+function MobileVerticalCard({
+  vertical,
+  number,
+}: {
+  vertical: VerticalItem;
+  number: number;
+}) {
+  return (
+    <Card className="flex h-full flex-col gap-0 overflow-hidden rounded-[22px] border border-border/70 bg-card py-0 shadow-none ring-0">
+      {/* Top bar: service number (1–6) + title above the image */}
+      <div className="flex items-baseline gap-2.5 border-b border-border/60 px-5 py-3.5">
+        <span className="shrink-0 font-display text-[14px] font-bold text-primary tabular-nums">
+          {number}
+        </span>
+        <h3 className="font-display text-[15.5px] leading-snug font-semibold tracking-[-0.015em] text-foreground">
+          {vertical.title}
+        </h3>
+      </div>
+
+      {/* Image */}
+      <div className="relative aspect-16/10 w-full overflow-hidden bg-accent/55">
+        <Image
+          src={vertical.image}
+          alt={vertical.title}
+          fill
+          sizes="92vw"
+          className="object-cover"
+        />
+      </div>
+
+      {/* Description + Hairline-styled Next.js Link */}
+      <CardContent className="flex flex-col items-start gap-4 px-5 pt-4 pb-5">
+        <p className="text-[13.5px] leading-[1.6] text-muted-foreground">
+          {vertical.description}
+        </p>
+
+        <Link
+          href={`/verticals/${vertical.slug}` as Route}
+          className={buttonVariants({
+            variant: "primary",
+            size: "md",
+            className: "h-9 gap-1.5 px-4 text-[12.5px] font-semibold",
+          })}
+        >
+          Read More
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </Link>
+      </CardContent>
+    </Card>
+  );
+}
+
 function MobileStackedCard({
   vertical,
   index,
   total,
   progress,
-  onLearnMore,
 }: {
   vertical: VerticalItem;
   index: number;
   total: number;
   progress: MotionValue<number>;
-  onLearnMore: () => void;
 }) {
   const start = total > 1 ? index / (total - 1) : 0;
   const targetScale = 1 - (total - 1 - index) * 0.02;
@@ -230,7 +282,7 @@ function MobileStackedCard({
         style={{ scale }}
         className="origin-top will-change-transform"
       >
-        <VerticalCard vertical={vertical} onLearnMore={onLearnMore} />
+        <MobileVerticalCard vertical={vertical} number={index + 1} />
       </motion.div>
     </div>
   );
@@ -314,7 +366,6 @@ export function EcosystemSection() {
               index={idx}
               total={VERTICALS.length}
               progress={scrollYProgress}
-              onLearnMore={() => scrollTo("#contact")}
             />
           ))}
         </div>
@@ -329,10 +380,7 @@ export function EcosystemSection() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: idx * 0.04, ease: EASE }}
             >
-              <VerticalCard
-                vertical={vertical}
-                onLearnMore={() => scrollTo("#contact")}
-              />
+              <VerticalCard vertical={vertical} />
             </motion.div>
           ))}
         </div>

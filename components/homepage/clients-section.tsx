@@ -85,7 +85,7 @@ export function ClientsSection() {
         </motion.div>
 
         <LogoMarquee
-          speed={30}
+          speed={100}
           gap={16}
           logos={CLIENTS.map((client) => (
             <div
