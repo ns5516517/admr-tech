@@ -39,6 +39,7 @@ export interface NumberRollProps extends Omit<React.HTMLAttributes<HTMLSpanEleme
 type Column = { key: string; char: string; digit: number | null; place: number };
 
 const EASE = "cubic-bezier(0.16,1,0.3,1)";
+const ODOMETER_EASE = "cubic-bezier(0.33,1,0.68,1)"; // gentler ease-out so multi-spin revolutions stay clearly visible instead of rushing in the first 200ms
 const SETS = 8; // enough headroom so even 3 full extra 0–9 revolutions never run off the strip
 const MIDDLE = 30;
 const MAX_EXTRA_SPINS = 3;
@@ -89,6 +90,7 @@ const Digit = React.memo(function Digit({
   trend,
   extraSpins,
   rollId,
+  odometer,
   duration,
   reduced,
   rollIn,
@@ -97,6 +99,7 @@ const Digit = React.memo(function Digit({
   trend: number;
   extraSpins: number;
   rollId: number;
+  odometer: boolean;
   duration: number;
   reduced: boolean;
   rollIn: boolean;
@@ -109,10 +112,10 @@ const Digit = React.memo(function Digit({
   const stripRef = React.useRef<HTMLSpanElement>(null);
 
   const place = React.useCallback(
-    (pos: number, animate: boolean) => {
+    (pos: number, animate: boolean, ease: string = EASE) => {
       const strip = stripRef.current;
       if (!strip) return;
-      strip.style.transition = animate ? `transform ${duration}ms ${EASE}` : "none";
+      strip.style.transition = animate ? `transform ${duration}ms ${ease}` : "none";
       strip.style.transform = `translateY(${(-pos * 100) / (SETS * 10)}%)`;
     },
     [duration],
@@ -152,8 +155,8 @@ const Digit = React.memo(function Digit({
       target -= shift;
     }
     posRef.current = target;
-    place(target, true);
-  }, [digit, trend, extraSpins, rollId, reduced, place]);
+    place(target, true, odometer ? ODOMETER_EASE : EASE);
+  }, [digit, trend, extraSpins, rollId, odometer, reduced, place]);
 
   // After a roll, quietly re-centre on the middle set so the next roll always has room.
   const settle = () => {
@@ -281,6 +284,7 @@ export function NumberRoll({ value, format, locales, prefix = "", suffix = "", f
                   trend={trend}
                   extraSpins={useOdometer && !still ? extraSpinsForPlace(view.prevShown, view.shown, c.place) : 0}
                   rollId={view.rollId}
+                  odometer={useOdometer}
                   duration={duration}
                   reduced={still}
                   rollIn={isNew}

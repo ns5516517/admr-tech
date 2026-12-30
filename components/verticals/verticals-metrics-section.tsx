@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "motion/react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { NumberRoll } from "@/components/number-roll";
 import { FourPointStarIcon } from "@/components/social-icons";
 
@@ -24,7 +24,47 @@ const METRICS: MetricItem[] = [
 
 export function VerticalsMetricsSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.3 });
+  const [started, setStarted] = useState(false);
+  const [runKey, setRunKey] = useState(0);
+
+  // Next.js 16 <Activity> keeps visited routes mounted across soft navigations.
+  // Reset on hide so NumberRoll always starts at 00 when returning to this page.
+  useLayoutEffect(() => {
+    return () => {
+      setStarted(false);
+      setRunKey((k) => k + 1);
+    };
+  }, []);
+
+  // Use a fresh IntersectionObserver per visit (avoids stale state from motion's useInView
+  // firing NumberRoll off-screen right after <Activity> reveals the route).
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || started) return;
+
+    let raf1 = 0;
+    let raf2 = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          raf1 = requestAnimationFrame(() => {
+            raf2 = requestAnimationFrame(() => {
+              setStarted(true);
+            });
+          });
+        }
+      },
+      { threshold: 0.3 },
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [started]);
 
   return (
     <section
@@ -67,14 +107,15 @@ export function VerticalsMetricsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{
-                duration: 0.55,
-                delay: index * 0.06,
+                duration: 0.35,
+                delay: index * 0.04,
                 ease: EASE,
               }}
               className="flex flex-col items-center justify-start px-2 text-center last:col-span-2 sm:last:col-span-1"
             >
               <NumberRoll
-                value={inView ? metric.value : 0}
+                key={`${metric.label}-${runKey}`}
+                value={started ? metric.value : 0}
                 from={0}
                 format={{
                   minimumIntegerDigits: String(
@@ -82,7 +123,7 @@ export function VerticalsMetricsSection() {
                   ).length,
                 }}
                 suffix={metric.suffix}
-                duration={1500}
+                duration={1800}
                 className="font-display text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.15] font-bold tracking-[-0.035em] text-foreground"
               />
               <p className="mt-2.5 max-w-[18ch] text-[clamp(0.78rem,0.92vw,0.86rem)] leading-snug text-muted-foreground">
